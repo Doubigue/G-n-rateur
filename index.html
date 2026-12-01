@@ -390,6 +390,24 @@ body.lb #toast{bottom:calc(env(safe-area-inset-bottom,0px) + 172px)}
 .fxcode{border-radius:16px;overflow:hidden;margin:10px 0}.fxcode .CodeMirror{height:52vh;font-size:12.5px}.fxcode textarea{min-height:52vh}
 .fxempty{margin-bottom:14px}
 .fxol{padding-left:20px;font-size:13.5px;line-height:1.6;color:var(--lab)}
+
+/* ---------- Accueil : plateformes ---------- */
+.home-platforms{padding:4px 0 18px}
+.home-platforms .home-intro{margin:0 0 18px;color:var(--lab);font-size:14px}
+.platform-grid{display:grid;grid-template-columns:1fr;gap:13px}
+.platform-card{display:flex;align-items:center;gap:16px;width:100%;min-height:104px;padding:18px;border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:var(--sh);color:var(--ink);text-align:left;cursor:pointer;transition:transform .16s,border-color .16s,box-shadow .16s}
+.platform-card:active{transform:scale(.985);border-color:var(--org)}
+.platform-icon{display:grid;place-items:center;flex:none;width:64px;height:64px;border-radius:19px;background:#E8F7E9;color:#248B3C}
+.platform-card.software .platform-icon{background:#FFF0E8;color:#F05A28}
+.platform-card.apple .platform-icon{background:#EEF0F4;color:#17191D}
+.platform-copy{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.platform-copy strong{font-size:18px;font-weight:700}
+.platform-copy small{font-size:12px;line-height:1.45;color:var(--mut)}
+.platform-arrow{font-size:25px;color:var(--mut);margin-left:auto}
+.android-back{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:8px 12px;border:0;border-radius:12px;background:var(--card);box-shadow:var(--sh);color:var(--ink);font:500 13px Poppins,sans-serif;cursor:pointer}
+.android-back svg{width:18px;height:18px}
+@media(min-width:430px){.platform-grid{grid-template-columns:1fr}.platform-card{min-height:112px}}
+
 </style>
 </head>
 <body>
@@ -400,7 +418,26 @@ body.lb #toast{bottom:calc(env(safe-area-inset-bottom,0px) + 172px)}
 </header>
 
 <div id="tCreate">
-<section id="vForm">
+<section id="createHome" class="home-platforms">
+  <h2>Bienvenue dans APK Studio</h2>
+  <p class="home-intro">Choisissez la plateforme ou le type de création que vous souhaitez utiliser.</p>
+  <div class="platform-grid">
+    <button type="button" class="platform-card android" id="platformAndroid">
+      <span class="platform-icon" aria-hidden="true"><svg viewBox="0 0 64 64" width="44" height="44" fill="currentColor"><path d="M18 23a14 14 0 0 1 28 0v21a4 4 0 0 1-4 4h-2v7a4 4 0 0 1-8 0v-7h-4v7a4 4 0 0 1-8 0v-7h-2a4 4 0 0 1-4-4V23Zm-7 2a4 4 0 0 1 4 4v14a4 4 0 0 1-8 0V29a4 4 0 0 1 4-4Zm42 0a4 4 0 0 1 4 4v14a4 4 0 0 1-8 0V29a4 4 0 0 1 4-4ZM21 8l-4-5 2-1 4 5a19 19 0 0 1 18 0l4-5 2 1-4 5a17 17 0 0 1 8 14H13a17 17 0 0 1 8-14Zm3 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm16 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg></span>
+      <span class="platform-copy"><strong>Android</strong><small>Créer et compiler des applications APK avec les outils actuels.</small></span><span class="platform-arrow" aria-hidden="true">›</span>
+    </button>
+    <button type="button" class="platform-card software" id="platformSoftware">
+      <span class="platform-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M7 8l3 2-3 2m6 0h3"/></svg></span>
+      <span class="platform-copy"><strong>Logiciel</strong><small>Espace de création de logiciels pour ordinateur.</small></span><span class="platform-arrow" aria-hidden="true">›</span>
+    </button>
+    <button type="button" class="platform-card apple" id="platformApple">
+      <span class="platform-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="38" height="38" fill="currentColor"><path d="M16.7 12.8c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-3-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.7 1.1 8.9.7 1.1 1.6 2.3 2.7 2.2 1.1 0 1.5-.7 2.9-.7 1.3 0 1.7.7 2.9.7 1.2 0 2-.1 2.7-1.2.8-1.1 1.1-2.2 1.1-2.3-.1 0-2-.8-2-4.7ZM14.5 6.2c.6-.8 1-1.8.9-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.8-1.3Z"/></svg></span>
+      <span class="platform-copy"><strong>Apple</strong><small>Accéder aux outils de création pour l’écosystème Apple.</small></span><span class="platform-arrow" aria-hidden="true">›</span>
+    </button>
+  </div>
+</section>
+<section id="vForm" style="display:none">
+  <button type="button" class="android-back" id="backHome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Accueil</button>
   <div id="edBar" class="edbar" style="display:none"><span id="edTxt"></span><button type="button" class="mini2" id="edX">Annuler</button></div>
   <div class="hero" id="hero">
     <div class="hl"><h2>Crée<br>ton<br><em>appli</em></h2><p>Un site web, Flutter, Kotlin/Java, React Native, Python (Kivy) ou un jeu Godot, LÖVE, Defold, Pygame, Three.js/WebGL ou HTML5, transformé en APK Android.</p><button type="button" class="cta" id="cta">Commencer <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6l6 6-6 6"/></svg></button></div>
@@ -769,7 +806,7 @@ body.lb #toast{bottom:calc(env(safe-area-inset-bottom,0px) + 172px)}
 </div>
 <div id="toast" role="status"></div>
 <nav class="tabs" aria-label="Navigation">
-  <button type="button" data-t="create" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Créer</button>
+  <button type="button" data-t="create" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Accueil</button>
   <button type="button" data-t="apps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>Mes applis</button>
   <button type="button" data-t="git"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-12 6"/></svg>Dépôts</button>
   <button type="button" data-t="edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 15l5-5 1.5 1.5-5 5H9z"/></svg>Éditeur</button>
@@ -2126,7 +2163,19 @@ function goTab(n){
   if(nav)nav.scrollLeft=on.offsetLeft-(nav.clientWidth-on.offsetWidth)/2;
   scrollTo(0,0);
 }
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>goTab(b.dataset.t));
+function showCreateHome(){
+  $('createHome').style.display='block';fv.style.display='none';pv.style.display='none';
+  scrollTo(0,0);
+}
+function showAndroidCreate(){
+  $('createHome').style.display='none';fv.style.display='block';
+  scrollTo(0,0);
+}
+$('platformAndroid').onclick=showAndroidCreate;
+$('backHome').onclick=showCreateHome;
+$('platformSoftware').onclick=()=>toast('La création de logiciels sera ajoutée dans une prochaine version.');
+$('platformApple').onclick=()=>toast('Les outils Apple seront ajoutés dans une prochaine version.');
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{goTab(b.dataset.t);if(b.dataset.t==='create')showCreateHome()});
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
 function sauverCx(){try{if($('rem').checked){localStorage.setItem('apk-repo',$('repo').value.trim());localStorage.setItem('apk-token',$('token').value.trim());localStorage.setItem('apk-git-token',$('gtoken').value.trim())}else{localStorage.removeItem('apk-repo');localStorage.removeItem('apk-token');localStorage.removeItem('apk-git-token')}}catch(_){}}
 $('saveCx').onclick=()=>{sauverCx();cxState();toast('Connexion enregistrée')};
