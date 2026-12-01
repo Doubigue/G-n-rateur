@@ -598,7 +598,7 @@ body.lb #toast{bottom:calc(env(safe-area-inset-bottom,0px) + 172px)}
     <h2><span>3</span>Publication</h2>
     <label for="gMsg">Message du commit</label>
     <input id="gMsg" value="Mise à jour depuis APK Studio" maxlength="200">
-    <label class="sw" id="gSyncSw"><input id="gSync" type="checkbox"><i></i>Supprimer les fichiers absents de l'envoi</label>
+    <label class="sw" id="gSyncSw"><input id="gSync" type="checkbox"><i></i>Supprimer les fichiers absents de l'envoi (sauf builds/)</label>
     <small class="h" id="gSyncH">Désactivé : les fichiers du dépôt qui ne sont pas dans ton dossier restent en place.</small>
     <button type="button" class="btn" id="gGo" style="margin-top:20px" disabled>Comparer avec le dépôt</button>
     <p class="err" id="gErr" role="alert"></p>
@@ -2654,7 +2654,7 @@ function gBtn(){
 function gInval(){G.plan=null;$('gErr').textContent='';gRefresh()}
 ['gStrip','gIgn','gPre','gSync','gBr','gNb','gNbName'].forEach(i=>$(i).addEventListener('input',gInval));
 $('gSync').addEventListener('change',()=>{
-  $('gSyncH').textContent=$('gSync').checked?'Activé : les fichiers du dépôt (dans le dossier de destination) absents de ton envoi seront supprimés.':'Désactivé : les fichiers du dépôt qui ne sont pas dans ton dossier restent en place.';
+  $('gSyncH').textContent=$('gSync').checked?'Activé : les fichiers absents de ton envoi seront supprimés, sauf ceux du dossier builds/ qui sera conservé.':'Désactivé : les fichiers du dépôt qui ne sont pas dans ton dossier restent en place.';
 });
 $('gNb').addEventListener('change',()=>{$('gNbBox').style.display=$('gNb').checked?'block':'none'});
 document.querySelectorAll('input[name=gmode]').forEach(r=>r.addEventListener('change',()=>{
@@ -3166,7 +3166,7 @@ async function gAnalyze(r,br,files,onp){
     if(x){f.st=f.sha&&x.sha===f.sha?'same':'mod';if(x.mode==='100755')f.mode='100755'}
   });
   const pre=gPrefix(),mine=new Set(list.map(f=>f.target));
-  const del=($('gSync').checked&&!tr.truncated)?[...remote.keys()].filter(p=>(!pre||p.startsWith(pre))&&!mine.has(p)).map(p=>({path:p,target:p})):[];
+  const del=($('gSync').checked&&!tr.truncated)?[...remote.keys()].filter(p=>(!pre||p.startsWith(pre))&&!mine.has(p)&&!p.split('/').includes('builds')).map(p=>({path:p,target:p})):[];
   return{list,del,head,baseTree,truncated:!!tr.truncated,repo:r,branch:br};
 }
 
