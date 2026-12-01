@@ -1,9 +1,0 @@
-{
-  "name": "Mes notes",
-  "version": "1.0.0",
-  "lang": "kotlin",
-  "targets": [
-    "windows"
-  ],
-  "type": "desktop"
-}
