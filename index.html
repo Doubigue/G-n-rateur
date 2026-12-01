@@ -419,6 +419,12 @@ body.lb #toast{bottom:calc(env(safe-area-inset-bottom,0px) + 172px)}
 .appplat.apple .platform-icon{background:#EEF0F4;color:#17191D}
 .appplat strong{font-size:13px;font-weight:700}
 .appplat small{font-size:11px;color:var(--mut)}
+.tokrow{position:relative}
+.tokrow input{padding-right:92px}
+.tokbtns{position:absolute;top:0;right:4px;bottom:0;display:flex;align-items:center;gap:2px}
+.tokbtn{display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:12px;background:transparent;color:var(--mut);cursor:pointer}
+.tokbtn:active{background:var(--chip);color:var(--ink)}
+.tokbtn svg{width:20px;height:20px}
 </style>
 </head>
 <body>
@@ -2321,6 +2327,24 @@ let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on'
 function sauverCx(){try{if($('rem').checked){localStorage.setItem('apk-repo',$('repo').value.trim());localStorage.setItem('apk-token',$('token').value.trim());localStorage.setItem('apk-git-token',$('gtoken').value.trim())}else{localStorage.removeItem('apk-repo');localStorage.removeItem('apk-token');localStorage.removeItem('apk-git-token')}}catch(_){}}
 $('saveCx').onclick=()=>{sauverCx();cxState();toast('Connexion enregistrée')};
 $('token').oninput=cxState;$('repo').oninput=cxState;
+/* Jetons : icône œil (afficher / masquer) et icône copier */
+(function(){
+  const SV=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
+  const EYE=SV('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>');
+  const EYE_OFF=SV('<path d="M3 3l18 18M10.6 5.1A10.6 10.6 0 0112 5c6.4 0 10 7 10 7a17 17 0 01-3.2 4.2M6.6 6.6A16.8 16.8 0 002 12s3.6 7 10 7c1.6 0 3-.4 4.3-1M9.9 9.9a3 3 0 004.2 4.2"/>');
+  const COPY=SV('<rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V6a2 2 0 012-2h9"/>');
+  ['token','gtoken'].forEach(id=>{
+    const inp=$(id);if(!inp)return;
+    const row=document.createElement('div');row.className='tokrow';
+    inp.parentNode.insertBefore(row,inp);row.appendChild(inp);
+    const bx=document.createElement('div');bx.className='tokbtns';
+    const mk=(html,label)=>{const b=document.createElement('button');b.type='button';b.className='tokbtn';b.innerHTML=html;b.setAttribute('aria-label',label);b.title=label;return b};
+    const eye=mk(EYE,'Afficher le jeton'),cp=mk(COPY,'Copier le jeton');
+    eye.onclick=()=>{const show=inp.type==='password';inp.type=show?'text':'password';eye.innerHTML=show?EYE_OFF:EYE;const l=show?'Masquer le jeton':'Afficher le jeton';eye.setAttribute('aria-label',l);eye.title=l};
+    cp.onclick=async()=>{const v=inp.value.trim();if(!v){toast('Aucun jeton à copier.');return}toast(await copyText(v)?'Jeton copié':'Copie impossible.')};
+    bx.append(eye,cp);row.appendChild(bx);
+  });
+})();
 
 /* ---------- Autorisations ---------- */
 const PERMS=[['storage','Stockage (lecture et écriture)'],['media','Photos, vidéos et musique'],['allfiles','Accès à tous les fichiers'],['camera','Caméra'],['micro','Micro'],['location','Localisation'],['notifications','Notifications'],['contacts','Contacts'],['calendar','Calendrier'],['bluetooth','Bluetooth'],['phone','Téléphone']];
