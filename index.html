@@ -409,18 +409,16 @@ body.lb #toast{bottom:calc(env(safe-area-inset-bottom,0px) + 172px)}
 @media(min-width:430px){.platform-grid{grid-template-columns:1fr}.platform-card{min-height:112px}}
 
 
-.lang-title{margin:0 0 6px;font-size:22px}
-.lang-sub{margin:0 0 16px;color:var(--lab);font-size:13px;line-height:1.5}
-.lang-grid{display:grid;grid-template-columns:1fr;gap:10px}
-.lang-card{display:flex;flex-direction:column;gap:6px;width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--sh);color:var(--ink);text-align:left;cursor:pointer;font-family:inherit;transition:transform .16s,border-color .16s}
-.lang-card:active{transform:scale(.985)}
-.lang-card.on{border-color:var(--org)}
-.lang-card strong{font-size:15px;font-weight:700}
-.lang-card small{font-size:12px;line-height:1.45;color:var(--mut)}
-.lang-tags{display:flex;flex-wrap:wrap;gap:5px}
-.lang-tags i{font-style:normal;font-size:11px;padding:2px 8px;border-radius:99px;background:var(--line);color:var(--lab)}
-.lang-info{margin:14px 0 0;padding:14px 16px;border:1px dashed var(--org);border-radius:16px;font-size:13px;line-height:1.55;display:none}
-.lang-info b{display:block;margin-bottom:4px}
+.app-plats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px}
+.appplat{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:12px 6px;border:1.5px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--sh);color:var(--ink);font-family:inherit;cursor:pointer;transition:transform .16s,border-color .16s}
+.appplat:active{transform:scale(.97)}
+.appplat.on{border-color:var(--org)}
+.appplat .platform-icon{width:46px;height:46px;border-radius:14px}
+.appplat .platform-icon svg{width:28px;height:28px}
+.appplat.software .platform-icon{background:#FFF0E8;color:#F05A28}
+.appplat.apple .platform-icon{background:#EEF0F4;color:#17191D}
+.appplat strong{font-size:13px;font-weight:700}
+.appplat small{font-size:11px;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -448,13 +446,6 @@ body.lb #toast{bottom:calc(env(safe-area-inset-bottom,0px) + 172px)}
       <span class="platform-copy"><strong>Apple</strong><small>Accéder aux outils de création pour l’écosystème Apple.</small></span><span class="platform-arrow" aria-hidden="true">›</span>
     </button>
   </div>
-</section>
-<section id="langHome" style="display:none">
-  <button type="button" class="android-back" id="langBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Accueil</button>
-  <h2 class="lang-title" id="langTitle"></h2>
-  <p class="lang-sub" id="langSub"></p>
-  <div class="lang-grid" id="langGrid"></div>
-  <div class="lang-info" id="langInfo"></div>
 </section>
 <section id="vForm" style="display:none">
   <button type="button" class="android-back" id="backHome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Accueil</button>
@@ -502,10 +493,12 @@ body.lb #toast{bottom:calc(env(safe-area-inset-bottom,0px) + 172px)}
 
     <div class="panel">
       <h2><span>2</span>Fichiers</h2>
+      <div id="platLangBox" style="display:none"><label for="platLang">Langage</label><select id="platLang"></select><small class="h" id="platHint"></small></div>
       <div class="seg wrap" role="radiogroup" aria-label="Type de projet"><label><input type="radio" name="mode" value="web" checked><span>Site web</span></label><label><input type="radio" name="mode" value="flutter"><span>Flutter</span></label><label><input type="radio" name="mode" value="native"><span>Kotlin / Java</span></label><label><input type="radio" name="mode" value="reactnative"><span>React Native</span></label><label><input type="radio" name="mode" value="python"><span>Python (Kivy)</span></label><label><input type="radio" name="mode" value="godot"><span>🎮 Godot</span></label><label><input type="radio" name="mode" value="love"><span>🎮 LÖVE</span></label><label><input type="radio" name="mode" value="defold"><span>🎮 Defold</span></label><label><input type="radio" name="mode" value="pygame"><span>🎮 Pygame</span></label><label><input type="radio" name="mode" value="threejs"><span>🎮 Three.js / WebGL</span></label><label><input type="radio" name="mode" value="html5"><span>🎮 Jeu HTML5</span></label></div>
       <div id="zipBox"><div class="seg" role="radiogroup" aria-label="Source du projet" style="margin-bottom:6px"><label><input type="radio" name="src" value="zip" checked><span>ZIP</span></label><label><input type="radio" name="src" value="link"><span>Lien</span></label></div>
       <label class="drop" id="dz" for="zip"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FF3F1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg><b id="zn">Déposer le ZIP du site</b><span id="zs">index.html + ressources · 40 Mo max</span><input id="zip" type="file" accept=".zip,.love,application/zip"></label><button type="button" class="clr" id="zipClr">✕ Vider le fichier</button></div>
       <div id="lnkBox" style="display:none"><label for="url">Lien source</label><input id="url" type="url" inputmode="url" autocapitalize="none" autocorrect="off" placeholder="https://…"><small class="h" id="lnkHint"></small></div>
+      <div id="platTargets" style="display:none"></div>
       <label for="icon">Logo (optionnel, tout format conservé) : PNG, JPG, WebP, SVG…</label>
       <input id="icon" type="file" accept="image/*">
       <small class="h" id="icoHint"></small>
@@ -592,6 +585,7 @@ body.lb #toast{bottom:calc(env(safe-area-inset-bottom,0px) + 172px)}
 
 <section id="tApps" style="display:none">
   <div class="apps-head"><h2>Mes applications</h2><button type="button" class="mini2" id="refApps">Actualiser</button></div>
+  <div class="app-plats" id="appPlats" role="tablist" aria-label="Plateforme"></div>
   <div id="appList"></div>
 </section>
 
@@ -997,8 +991,9 @@ function fnInfo(fn){
 async function detecterLogo(){
   autoLogo=null;const f=$('zip').files[0];let fn=null,cle=null;
   if(f&&src()==='zip'&&f.size<=40*1048576){try{const z=await JSZip.loadAsync(f);autoLogo=await logoDansZip(z);fn=await fonctionDansZip(z);try{cle=await cleDuZip(z)}catch(_){}
-    const t=await typeDuZip(z);
-    if(t&&!edition&&t!==mode()){choisir('mode',t);zipTextes();$('zn').textContent=f.name;$('zs').textContent=(f.size/1048576).toFixed(1)+' Mo';if(typeDe(t).game)reglagesJeu();toast('Type détecté : '+typeDe(t).label)}
+    const t=PLAT==='android'?await typeDuZip(z):await typeDuZipPlat(z,PLAT);
+    if(!t&&PLAT!=='android')toast('Langage non reconnu : choisis-le dans la liste.');
+    if(t&&!edition&&t!==mode()){if(PLAT==='android')choisir('mode',t);else{$('platLang').value=t;platRefresh()}zipTextes();$('zn').textContent=f.name;$('zs').textContent=(f.size/1048576).toFixed(1)+' Mo';if(typeDe(t).game)reglagesJeu();toast('Type détecté : '+typeDe(t).label)}
   }catch(_){}}
   iconeAff();fnInfo(fn);
   if(cle){ksAuto=cle;ksSync();toast('Keystore détecté dans le ZIP')}else if(ksAuto){ksReset()}
@@ -1160,7 +1155,8 @@ function zipTextes(){const T=typeDe(mode());
   $('zn').textContent=T.zn;$('zs').textContent=T.zs}
 $('zipClr').addEventListener('click',()=>{$('zip').value='';$('zipClr').style.display='none';zipTextes();detecterLogo()});
 $('zip').addEventListener('change',zipInfo);
-const mode=()=>document.querySelector('input[name=mode]:checked').value;
+let PLAT='android';
+const mode=()=>PLAT==='android'?document.querySelector('input[name=mode]:checked').value:$('platLang').value;
 document.querySelectorAll('input[name=mode]').forEach(r=>r.addEventListener('change',()=>{
   if($('zip').files[0])return;zipTextes()}));
 const dz=$('dz');
@@ -1197,12 +1193,19 @@ async function put(path,content,message){
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
 /* ---------- Moteur de progression ---------- */
-const PH=[
+const PH_AND=[
  {t:'Envoi des fichiers',w:10,exp:20},
  {t:'Démarrage du serveur',w:15,exp:45,m:['Set up job','Run actions/','Détecter','Installer']},
  {t:'Préparation du projet Android',w:25,exp:90,m:['Préparer']},
  {t:"Compilation de l'APK",w:40,exp:210,m:['Compiler']},
  {t:'Publication',w:10,exp:25,m:['Publier','Nettoyer']}];
+let PH=PH_AND;
+function phasesPour(p){return p==='pc'||p==='apple'?[
+ {t:'Envoi des fichiers',w:10,exp:20},
+ {t:'Démarrage du serveur',w:15,exp:45,m:['Set up job','Run actions/','Détecter','Installer']},
+ {t:p==='apple'?'Compilation pour Apple':'Compilation du logiciel',w:65,exp:p==='apple'?420:300,m:['Compiler']},
+ {t:'Publication',w:10,exp:25,m:['Publier','Nettoyer']}]:PH_AND}
+const pickJob=js=>{js=js||[];const T=typeDe(window.__bm||'');if(!T.plat)return js[0];return js.find(j=>j.status==='in_progress')||[...js].reverse().find(j=>j.status==='completed')||js[0]};
 const C=565.49;
 let st,tgt,shown,t0,raf,final;
 function initProg(){
@@ -1245,8 +1248,10 @@ function succeed(asset){edition=null;$('edBar').style.display='none';
   final=100;for(let k=0;k<PH.length;k++)st[k]=2;
   $('rb').className='ringbox state-ok';$('stat').textContent="Ton application est prête.";
   $('act').innerHTML='<a class="btn" href="'+asset.browser_download_url+'">Télécharger '+asset.name.replace(/</g,'')+'</a><button class="btn ghost" id="toApps">Mes applications</button><button class="btn ghost" id="again">Nouvelle application</button>';
-  $('again').onclick=reset;$('toApps').onclick=()=>goTab('apps');cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+  $('again').onclick=reset;$('toApps').onclick=()=>{setAppPlat(typeDe(window.__bm||'').plat||'android',false);REL=null;goTab('apps')};cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
   const dl=$('act').querySelector('a');dl.onclick=e=>{e.preventDefault();telecharger(asset,dl)};
+  (window.__assets||[]).filter(x=>x.name!==asset.name).reverse().forEach(x=>{const b=document.createElement('a');b.className='btn ghost';b.href=x.browser_download_url;b.textContent='Télécharger '+x.name;b.onclick=e=>{e.preventDefault();telecharger(x,b)};dl.after(b)});
+  window.__assets=null;
   if(navigator.vibrate)navigator.vibrate([60,40,60]);
 }
 function fail(msg,url){
@@ -1369,7 +1374,7 @@ async function conFinish(sha,job){
       const run=rr.ok&&runDuBuild(await rr.json());
       if(!run)break;
       const jr=await api('/actions/runs/'+run.id+'/jobs');
-      if(jr.ok){const j=(await jr.json()).jobs[0];if(j){job=j;if(j.steps)conSteps(j)}}
+      if(jr.ok){const j=pickJob((await jr.json()).jobs);if(j){job=j;if(j.steps)conSteps(j)}}
       if(run.status==='completed')break;
       await sleep(3000);
     }
@@ -1563,15 +1568,20 @@ $('f').addEventListener('submit',async e=>{
       if(zip.size>40*1048576)throw new Error('ZIP trop volumineux (40 Mo max).');
       z=await JSZip.loadAsync(zip).catch(()=>{throw new Error('ZIP invalide.')});
       const ok=Object.keys(z.files).filter(n=>!n.startsWith('__MACOSX'));
+      if(PLAT!=='android'&&/-auto$/.test(mode())){const dt=await typeDuZipPlat(z,PLAT);if(!dt)throw new Error('Langage non reconnu dans le ZIP : choisis-le dans la liste « Langage ».');$('platLang').value=dt;platRefresh()}
+      if(PLAT!=='android'&&!platCibles().length)throw new Error('Choisis au moins une plateforme cible.');
+      if(typeDe(mode()).off)throw new Error(typeDe(mode()).err);
       if(!typeDe(mode()).ok(ok))throw new Error(typeDe(mode()).err);
     }else if(!(edition&&edition.source))throw new Error('Choisis un fichier ZIP ou entre un lien.');
     const iconFile=$('icon').files[0]||(zip&&autoLogo?autoLogo.file:null);
     const iconB64=iconFile?await iconPng(iconFile):null;
-    initProg();conInit();
+    PH=phasesPour(PLAT);initProg();conInit();
     const id=Date.now().toString(36),dir='builds/'+id+'/';
     const cfg={name:$('name').value.trim(),pkg:$('pkg').value.trim().toLowerCase(),versionName:$('vname').value.trim(),versionCode:+$('vcode').value,orientation:$('orient').value,color:$('color').value,fullscreen:$('full').checked,icon:!!iconB64,type:mode(),permissions:permsChoisies(),share:$('share').checked,askStart:$('ask').checked,omnicode:$('omni').checked,fonction:$('fonc').checked};
     const descr=$('desc').value.trim().slice(0,4000);if(cfg.fonction&&descr)cfg.description=descr;
     if(cfg.fonction&&animStyle!=='original'){cfg.animStyle=animStyle;cfg.animCss=themeCss(animStyle)}
+    if(PLAT!=='android'){const TT=typeDe(mode());Object.assign(cfg,{plat:PLAT,lang:TT.lang,version:cfg.versionName,bundleId:cfg.pkg,targets:platCibles()});
+      ['permissions','share','askStart','omnicode','fonction','orientation','fullscreen','icon'].forEach(k=>delete cfg[k])}
     if(lien){cfg.sourceUrl=url;cfg.sourceKind=sourceKind}else if(!zip)cfg.fromRelease=edition.tag;
     if(edition){cfg.replaces=edition.tag;if(!cfg.icon&&edition.cfg.icon){cfg.icon=true;cfg.iconFrom=edition.tag}}
     conHeader(cfg,zip,lien,url);
@@ -2184,14 +2194,14 @@ function goTab(n){
   scrollTo(0,0);
 }
 function showCreateHome(){
-  $('createHome').style.display='block';fv.style.display='none';pv.style.display='none';$('langHome').style.display='none';
+  $('createHome').style.display='block';fv.style.display='none';pv.style.display='none';
   scrollTo(0,0);
 }
-function showAndroidCreate(){
-  $('createHome').style.display='none';$('langHome').style.display='none';fv.style.display='block';
+function showForm(p){
+  $('createHome').style.display='none';setPlat(p);fv.style.display='block';
   scrollTo(0,0);
 }
-/* ---------- Langages PC (Logiciel) et Apple ---------- */
+const showAndroidCreate=()=>showForm('android');
 const TL={windows:'Windows',linux:'Linux',macos:'macOS',ios:'iOS / iPadOS'};
 const PCT=['windows','linux','macos'];
 const LANGS={
@@ -2225,86 +2235,87 @@ const LANGS={
       {id:'unity',nom:'Unity (C#)',cibles:['ios'],off:1,fichier:'Assets/ + ProjectSettings/',outil:'—',desc:'Indisponible : exige une licence Unity (secret GitHub) non gérée ici.',ok:/ProjectSettings\//i}
     ]}
 };
-function showLangs(kind){
-  const L=LANGS[kind];
-  $('createHome').style.display='none';fv.style.display='none';pv.style.display='none';$('langHome').style.display='block';
-  $('langTitle').textContent=L.titre;$('langSub').textContent=L.sub;$('langInfo').style.display='none';
-  const g=$('langGrid');g.innerHTML='';
-  L.liste.forEach(l=>{
-    const b=document.createElement('button');b.type='button';b.className='lang-card';
-    const n=document.createElement('strong');n.textContent=l.nom+(l.exp?' (expérimental)':'')+(l.off?' (indisponible)':'');
-    const t=document.createElement('div');t.className='lang-tags';
-    l.cibles.forEach(c=>{const i=document.createElement('i');i.textContent=TL[c];t.appendChild(i)});
-    const d=document.createElement('small');d.textContent=l.desc;
-    b.append(n,t,d);
-    if(l.off)b.style.opacity='.55';
-    b.onclick=()=>{
-      if(l.off){toast(l.desc);return}
-      g.querySelectorAll('.lang-card').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-      ouvrirLangue(L,l);
-    };
-    g.appendChild(b);
-  });
-  scrollTo(0,0);
+
+/* Types PC / Apple : mêmes entrées que les types Android (zone ZIP, validation, workflow, suivi) */
+const PLATS={pc:{json:'desktop.json',wf:'Build Logiciel PC',tag:'soft-',ext:/\.zip$/i,pref:'pc-',nom:'logiciel'},
+  apple:{json:'apple.json',wf:'Build Apple',tag:'apple-',ext:/\.(ipa|zip)$/i,pref:'ap-',nom:'application Apple'}};
+Object.keys(PLATS).forEach(k=>{const P=PLATS[k],L=LANGS[k==='pc'?'pc':'apple'];
+  TYPES[P.pref+'auto']={label:'Détection automatique',long:'Logiciel '+(k==='pc'?'PC':'Apple'),json:P.json,wf:P.wf,tag:P.tag,ext:P.ext,plat:k,lang:'',cibles:k==='pc'?PCT:['ios','macos'],
+    zn:'Déposer le projet (ZIP)',zs:'Le langage est détecté automatiquement · 40 Mo max',ok:n=>n.length>0,err:'ZIP vide.'};
+  L.liste.forEach(l=>{TYPES[P.pref+l.id]={label:l.nom,long:l.nom+' ('+l.outil+')',json:P.json,wf:P.wf,tag:P.tag,ext:P.ext,plat:k,lang:l.id,cibles:l.cibles,exp:l.exp,off:l.off,
+    zn:'Déposer le projet '+l.nom+' (ZIP)',zs:'Fichier attendu : '+l.fichier+' · 40 Mo max',ok:n=>n.some(x=>l.ok.test(x)),
+    err:l.off?l.desc:'Fichier du projet introuvable ('+l.fichier+') dans le ZIP.'}})});
+/* Détection automatique du langage d'après le contenu du ZIP */
+async function typeDuZipPlat(z,plat){
+  const n=Object.keys(z.files).filter(x=>!x.startsWith('__MACOSX')&&!z.files[x].dir&&!/(^|\/)(node_modules|\.git|Pods|build|dist)\//.test(x));
+  const a=r=>n.find(x=>r.test(x));
+  const lire=async r=>{const f=a(r);if(!f)return '';try{return await z.file(f).async('string')}catch(_){return ''}};
+  const pk=await lire(/(^|\/)package\.json$/i),gr=await lire(/(^|\/)build\.gradle(\.kts)?$/i);
+  if(plat==='pc'){
+    if(a(/(^|\/)project\.godot$/i))return 'pc-godot';
+    if(a(/(^|\/)main\.lua$/i))return 'pc-love';
+    if(a(/(^|\/)tauri\.conf\.json$/i))return 'pc-tauri';
+    if(a(/(^|\/)Cargo\.toml$/i))return 'pc-rust';
+    if(a(/(^|\/)go\.mod$/i))return 'pc-go';
+    if(a(/(^|\/)pubspec\.yaml$/i))return 'pc-flutter';
+    if(a(/\.(csproj|sln)$/i))return 'pc-csharp';
+    if(a(/(^|\/)pom\.xml$/i))return 'pc-java';
+    if(gr&&!/com\.android/.test(gr))return /kotlin|compose/i.test(gr)?'pc-kotlin':'pc-java';
+    const cm=await lire(/(^|\/)CMakeLists\.txt$/i);
+    if(cm)return /find_package\(\s*Qt|Qt[0-9]?::/i.test(cm)?'pc-qt':'pc-cpp';
+    if(a(/(^|\/)Makefile$/i))return 'pc-cpp';
+    if(pk&&!/"(react-native|expo)"/.test(pk))return 'pc-electron';
+    const py=await lire(/(^|\/)main\.py$/i);
+    if(py)return /PyQt|PySide/.test(py)?'pc-qt':'pc-python';
+    return null;
+  }
+  if(a(/(^|\/)project\.godot$/i))return 'ap-godot';
+  if(a(/(^|\/)ProjectSettings\//i)&&a(/(^|\/)Assets\//i))return 'ap-unity';
+  if(a(/(^|\/)pubspec\.yaml$/i))return 'ap-flutter';
+  if(pk&&/"(react-native|expo)"/.test(pk))return 'ap-reactnative';
+  if(pk&&/capacitor|cordova|ionic/i.test(pk))return 'ap-capacitor';
+  if(a(/\.csproj$/i))return 'ap-maui';
+  if(a(/(^|\/)settings\.gradle(\.kts)?$/i)&&gr&&/multiplatform/i.test(gr))return 'ap-kmp';
+  if(a(/(^|\/)pyproject\.toml$/i))return 'ap-python';
+  if(a(/project\.pbxproj$|contents\.xcworkspacedata$|(^|\/)Package\.swift$/i))return a(/\.swift$/i)||!a(/\.(m|mm)$/i)?'ap-swift':'ap-objc';
+  if(pk||a(/(^|\/)index\.html$/i))return 'ap-capacitor';
+  return null;
 }
-function ouvrirLangue(L,l){
-  const inf=$('langInfo');inf.style.display='block';
-  inf.innerHTML='<b></b><small class="h" id="lgReq"></small><label for="lgName">Nom</label><input id="lgName" maxlength="40" placeholder="Mon logiciel" autocomplete="off"><div class="row"><div><label for="lgVer">Version</label><input id="lgVer" value="1.0.0" pattern="[0-9A-Za-z.\\-]+"></div><div id="lgBidBox"><label for="lgBid">Identifiant (bundle ID)</label><input id="lgBid" value="com.doubigue.app" autocapitalize="none"></div></div><div id="lgTargets"></div><label class="drop" for="lgZip" style="margin-top:10px"><b id="lgZn">Déposer le projet (ZIP)</b><span>40 Mo max</span><input id="lgZip" type="file" accept=".zip,application/zip"></label><button type="button" class="cta" id="lgGo" style="margin-top:12px">Compiler</button><p id="lgStat" class="h" aria-live="polite" style="margin-top:10px"></p><div id="lgLinks"></div>';
-  inf.querySelector('b').textContent=l.nom;
-  $('lgReq').textContent='Fichier attendu : '+l.fichier+' · Outil : '+l.outil;
-  $('lgBidBox').style.display=L.kind==='apple'?'':'none';
-  const tb=$('lgTargets');
-  l.cibles.forEach(c=>{const lb=document.createElement('label');lb.className='sw';const ip=document.createElement('input');ip.type='checkbox';ip.value=c;ip.checked=true;ip.name='lgT';lb.append(ip,document.createElement('i'),document.createTextNode(TL[c]));tb.appendChild(lb)});
-  $('lgZip').onchange=()=>{const f=$('lgZip').files[0];if(f)$('lgZn').textContent=f.name};
-  $('lgGo').onclick=()=>compilerLangue(L,l);
-  inf.scrollIntoView({behavior:'smooth',block:'start'});
+const platCibles=()=>[...document.querySelectorAll('#platTargets input:checked')].map(c=>c.value);
+function platRefresh(){
+  if(PLAT==='android')return;
+  const T=typeDe(mode()),box=$('platTargets'),prev=platCibles(),cib=T.cibles,same=box.dataset.set===cib.join();
+  box.innerHTML='';const h=document.createElement('label');h.textContent='Plateformes cibles';box.appendChild(h);
+  cib.forEach(c=>{const lb=document.createElement('label');lb.className='sw';const ip=document.createElement('input');ip.type='checkbox';ip.value=c;ip.checked=!same||prev.includes(c);lb.append(ip,document.createElement('i'),document.createTextNode(TL[c]));box.appendChild(lb)});
+  box.dataset.set=cib.join();
+  $('platHint').textContent=/-auto$/.test(mode())?'Le langage et le type de projet sont détectés automatiquement à partir du ZIP.':'Langage : '+T.label+(T.exp?' (expérimental)':'')+(PLAT==='apple'?' · fichiers non signés.':'.');
+  zipTextes();
 }
-async function compilerLangue(L,l){
-  const st=$('lgStat'),go=$('lgGo'),lk=$('lgLinks');lk.innerHTML='';
-  try{
-    repo=$('repo').value.trim();token=$('token').value.trim();
-    if(!repo||!token){goTab('set');throw new Error('Renseigne ton dépôt et ton jeton dans Réglages.')}
-    const name=$('lgName').value.trim();if(!name)throw new Error('Entre un nom.');
-    const f=$('lgZip').files[0];if(!f)throw new Error('Choisis un fichier ZIP.');
-    if(f.size>40*1048576)throw new Error('ZIP trop volumineux (40 Mo max).');
-    const targets=[...document.querySelectorAll('input[name=lgT]:checked')].map(c=>c.value);
-    if(!targets.length)throw new Error('Choisis au moins une plateforme.');
-    const z=await JSZip.loadAsync(f).catch(()=>{throw new Error('ZIP invalide.')});
-    const noms=Object.keys(z.files).filter(n=>!n.startsWith('__MACOSX'));
-    if(!noms.some(n=>l.ok.test(n)))throw new Error('Fichier du projet introuvable dans le ZIP ('+l.fichier+').');
-    go.disabled=true;
-    const id=Date.now().toString(36),dir='builds/'+id+'/';
-    const cfg={name,version:$('lgVer').value.trim()||'1.0.0',lang:l.id,targets,type:L.kind};
-    if(L.kind==='apple')cfg.bundleId=$('lgBid').value.trim()||'com.doubigue.app';
-    st.textContent='Envoi de l\'archive…';
-    await put(dir+'app.zip',await fileB64(f),'Build '+id+' : archive');
-    st.textContent='Lancement de la compilation…';
-    const res=await put(dir+L.kind+'.json',b64(new TextEncoder().encode(JSON.stringify(cfg,null,2))),'Build '+id+' : '+name);
-    const t0=Date.now();
-    lk.innerHTML='';const a=document.createElement('a');a.href='https://github.com/'+repo+'/actions';a.target='_blank';a.rel='noopener';a.textContent='Suivre sur GitHub Actions';lk.appendChild(a);
-    for(;;){
-      await sleep(15000);
-      const min=Math.floor((Date.now()-t0)/60000);
-      st.textContent='Compilation en cours… '+min+' min (laisse cette page ouverte).';
-      const r=await api('/releases/tags/'+L.tag+id);
-      if(r.ok){
-        const j=await r.json();st.textContent='Terminé ✓ '+(j.assets||[]).length+' fichier(s) publié(s).';
-        lk.innerHTML='';
-        (j.assets||[]).forEach(x=>{const e=document.createElement('a');e.href=x.browser_download_url;e.target='_blank';e.rel='noopener';e.textContent='⬇ '+x.name;e.style.display='block';lk.appendChild(e)});
-        const rl=document.createElement('a');rl.href=j.html_url;rl.target='_blank';rl.rel='noopener';rl.textContent='Page de la release';rl.style.display='block';lk.appendChild(rl);
-        toast('Compilation terminée');break}
-      const er=await ghFile('builds/'+id+'/build-error.txt');
-      if(er){st.textContent='Échec de la compilation. Fin du journal :';const pre=document.createElement('pre');pre.style.cssText='white-space:pre-wrap;font-size:11px;max-height:260px;overflow:auto';pre.textContent=er.split('\n').slice(-40).join('\n');lk.appendChild(pre);break}
-      if(Date.now()-t0>90*60000){st.textContent='Délai dépassé : vérifie GitHub Actions.';break}
-    }
-  }catch(e){st.textContent=e.message||String(e)}
-  finally{go.disabled=false}
+$('platLang').addEventListener('change',platRefresh);
+let HERO0=null;
+function setPlat(p){
+  const an=p==='android',ND=[$('orient').parentElement,$('full').closest('label'),$('all').closest('.panel'),$('ksPanel'),$('fnBox'),document.querySelector('.seg.wrap'),$('zipBox').firstElementChild,document.querySelector('label[for=icon]'),$('icon'),$('icoHint'),$('vHint')];
+  if($('zip').files[0]&&PLAT!==p)$('zipClr').click();
+  PLAT=p;fv.dataset.plat=p;
+  ND.forEach(e=>{if(e)e.style.display=an?'':'none'});
+  document.querySelector('input[name=src][value=zip]').checked=true;majSource();
+  $('platLangBox').style.display=an?'none':'';$('platTargets').style.display=an?'none':'';
+  const h2=document.querySelector('#hero .hl h2'),hp=document.querySelector('#hero .hl p');
+  if(!HERO0)HERO0={h:h2.innerHTML,p:hp.textContent,g:$('go').textContent,k:document.querySelector('label[for=pkg]').textContent};
+  h2.innerHTML=an?HERO0.h:'Crée<br>ton<br><em>'+(p==='pc'?'logiciel':'appli')+'</em>';
+  hp.textContent=an?HERO0.p:p==='pc'?'Dépose ton projet : le langage est détecté automatiquement, puis il est compilé pour Windows, Linux et macOS.':'Dépose ton projet : le langage est détecté automatiquement, puis il est compilé sur macOS (iOS et macOS, fichiers non signés).';
+  $('go').textContent=an?HERO0.g:p==='pc'?'Compiler le logiciel':'Compiler pour Apple';
+  document.querySelector('label[for=pkg]').textContent=an?HERO0.k:p==='apple'?'Bundle ID':'Identifiant du logiciel';
+  if(!an){const P=PLATS[p],sel=$('platLang');sel.innerHTML='';
+    const o0=document.createElement('option');o0.value=P.pref+'auto';o0.textContent='Détection automatique';sel.appendChild(o0);
+    LANGS[p].liste.forEach(l=>{const o=document.createElement('option');o.value=P.pref+l.id;o.textContent=l.nom+(l.exp?' (expérimental)':'')+(l.off?' (indisponible)':'');if(l.off)o.disabled=true;sel.appendChild(o)});
+    $('platTargets').dataset.set='';platRefresh()}
+  else zipTextes();
 }
-$('langBack').onclick=showCreateHome;
-$('platformAndroid').onclick=showAndroidCreate;
+$('platformAndroid').onclick=()=>showForm('android');
 $('backHome').onclick=showCreateHome;
-$('platformSoftware').onclick=()=>showLangs('pc');
-$('platformApple').onclick=()=>showLangs('apple');
+$('platformSoftware').onclick=()=>showForm('pc');
+$('platformApple').onclick=()=>showForm('apple');
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{goTab(b.dataset.t);if(b.dataset.t==='create')showCreateHome()});
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
 function sauverCx(){try{if($('rem').checked){localStorage.setItem('apk-repo',$('repo').value.trim());localStorage.setItem('apk-token',$('token').value.trim());localStorage.setItem('apk-git-token',$('gtoken').value.trim())}else{localStorage.removeItem('apk-repo');localStorage.removeItem('apk-token');localStorage.removeItem('apk-git-token')}}catch(_){}}
@@ -2502,27 +2513,38 @@ window.addEventListener('appdl',e=>{
 });
 function meta(x){const b=x.body||'',g=r=>(b.match(r)||[])[1];return{ver:g(/Version\s*:\s*(.+)/)||g(/version ([^)]+)/i)||'',type:g(/Type\s*:\s*(\w+)/)||''}}
 async function apiDel(p){return fetch('https://api.github.com/repos/'+repo+p,{method:'DELETE',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token}})}
-async function chargerApps(){
+let REL=null,APPPLAT='android';
+async function chargerApps(force=true){
   const box=$('appList');repo=$('repo').value.trim();token=$('token').value.trim();
   if(!repo||!token){box.innerHTML='<p class="vide">Ajoute ton dépôt et ton jeton dans Réglages.</p>';return}
   box.innerHTML='<p class="vide">Chargement…</p>';
   try{
-    const r=await api('/releases?per_page=100');
-    if(!r.ok)throw new Error('GitHub ('+r.status+')');
-    const l=(await r.json()).filter(x=>x.tag_name.startsWith('apk-')&&(x.assets||[]).some(a=>/\.apk$/i.test(a.name)));
+    if(force||!REL){const r=await api('/releases?per_page=100');if(!r.ok)throw new Error('GitHub ('+r.status+')');REL=await r.json()}
+    majCompteurs();
+    const F=appFiltre(APPPLAT);
+    const l=REL.filter(x=>x.tag_name.startsWith(F.tag)&&(x.assets||[]).some(a=>F.ext.test(a.name)));
     if(!l.length){box.innerHTML="<p class=\"vide\">Aucune application pour le moment. Génère la première dans l'onglet Créer.</p>";return}
-    APPS=l;appsAt=Date.now();
+    if(APPPLAT==='android'){APPS=l;appsAt=Date.now()}
     box.innerHTML='';
     l.forEach(x=>{
-      const a=x.assets.find(a=>/\.apk$/i.test(a.name)),m=meta(x);
+      const a=x.assets.find(a=>F.ext.test(a.name)),m=meta(x);
       const c=document.createElement('article');c.className='app';
       c.innerHTML='<div class="ico"></div><div class="inf"><b></b><small class="d1"></small><small class="d2"></small></div><div class="acts"><button type="button" class="dl">Télécharger</button><button type="button" class="ed">Modifier</button><button type="button" class="lg">Changer le logo</button><button type="button" class="rm">Supprimer</button></div>';
       c.querySelector('.ico').textContent=(x.name||'?')[0].toUpperCase();
       afficherLogo(c.querySelector('.ico'),x);
       c.querySelector('b').textContent=x.name||a.name;
-      c.querySelector('.d1').textContent=[m.ver&&'Version '+m.ver,m.type?typeDe(m.type).label:''].filter(Boolean).join(' · ');
+      if(APPPLAT==='android')c.querySelector('.d1').textContent=[m.ver&&'Version '+m.ver,m.type?typeDe(m.type).label:''].filter(Boolean).join(' · ');
+      else{const b=x.body||'',g=r=>(b.match(r)||[])[1]||'',lg=g(/Langage\s*:\s*(.+)/),T=TYPES[PLATS[APPPLAT].pref+lg];
+        c.querySelector('.d1').textContent=['Version '+(g(/Version\s*:\s*(.+)/)||'?'),T?T.label:lg,g(/Cibles\s*:\s*(.+)/)].filter(Boolean).join(' · ')}
       c.querySelector('.d2').textContent=new Date(x.published_at||x.created_at).toLocaleDateString('fr-FR')+' · '+(a.size/1048576).toFixed(1)+' Mo';
       {const bd=c.querySelector('.dl');bd.onclick=()=>telecharger(a,bd)}
+      if(APPPLAT!=='android'){
+        c.querySelector('.ed').style.display='none';c.querySelector('.lg').style.display='none';
+        const as=x.assets.filter(q=>F.ext.test(q.name)),bd=c.querySelector('.dl');
+        const lab=q=>{const k=(q.name.match(/-(windows|linux|macos)\.zip$/i)||[])[1];return k?TL[k.toLowerCase()]:/\.ipa$/i.test(q.name)?'iOS (.ipa)':'Télécharger'};
+        bd.textContent=as.length>1||/\.ipa$/i.test(as[0].name)?lab(as[0]):'Télécharger';bd.onclick=()=>telecharger(as[0],bd);
+        as.slice(1).reverse().forEach(q=>{const b=document.createElement('button');b.type='button';b.className='dl';b.textContent=lab(q);b.onclick=()=>telecharger(q,b);bd.after(b)});
+      }
       c.querySelector('.ed').onclick=()=>modifier(x);
       {const lg=c.querySelector('.lg');lg.onclick=()=>choisirLogo(x,c,lg)}
       const rm=c.querySelector('.rm');let t2;
@@ -2536,7 +2558,30 @@ async function chargerApps(){
     });
   }catch(e){box.innerHTML='<p class="vide"></p>';box.firstChild.textContent='Chargement impossible : '+e.message}
 }
-$('refApps').onclick=chargerApps;
+$('refApps').onclick=()=>chargerApps(true);
+/* Trois cartes sur une ligne : Android, PC, Apple */
+const appFiltre=p=>p==='android'?{tag:'apk-',ext:/\.apk$/i}:{tag:PLATS[p].tag,ext:PLATS[p].ext};
+function majCompteurs(){
+  document.querySelectorAll('#appPlats .appplat').forEach(b=>{
+    const F=appFiltre(b.dataset.p),n=(REL||[]).filter(x=>x.tag_name.startsWith(F.tag)&&(x.assets||[]).some(a=>F.ext.test(a.name))).length;
+    b.querySelector('small').textContent=REL?n+(n>1?' applis':' appli'):'';
+  });
+}
+function setAppPlat(p,charger=true){
+  APPPLAT=p;
+  document.querySelectorAll('#appPlats .appplat').forEach(b=>{const on=b.dataset.p===p;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  if(charger)chargerApps(false);
+}
+(function(){
+  [['android','android','Android','#platformAndroid'],['pc','software','PC','#platformSoftware'],['apple','apple','Apple','#platformApple']].forEach(([p,cl,nom,sel])=>{
+    const b=document.createElement('button');b.type='button';b.className='appplat '+cl;b.dataset.p=p;b.setAttribute('role','tab');
+    const ic=document.createElement('span');ic.className='platform-icon';ic.setAttribute('aria-hidden','true');
+    const sv=document.querySelector(sel+' .platform-icon svg');if(sv)ic.appendChild(sv.cloneNode(true));
+    const n=document.createElement('strong');n.textContent=nom;const c=document.createElement('small');
+    b.append(ic,n,c);b.onclick=()=>setAppPlat(p);$('appPlats').appendChild(b);
+  });
+  setAppPlat('android',false);
+})();
 
 /* ---------- Partage Android : ZIP et icône PNG reçus ---------- */
 async function importPartage(items){
@@ -3501,15 +3546,15 @@ function gererErreur(err){
     }else{$('err').textContent=err.message;$('go').disabled=false}
 }
 async function suivre(id,sha,cfg,start){
-  window.__bm=cfg.type;window.__lastTag='apk-'+id;
+  window.__bm=cfg.type;const TG=typeDe(cfg.type).tag||'apk-',EXT=typeDe(cfg.type).ext||/\.apk$/i;window.__lastTag=TG+id;
   try{
     let netFail=0,noRun=0,okNoRel=0,lastJob=null;
-    const LIMITE=(cfg.type==='python'?65:cfg.type==='reactnative'?45:35);
+    const LIMITE=typeDe(cfg.type).plat?80:(cfg.type==='python'?65:cfg.type==='reactnative'?45:35);
     while(Date.now()-start<LIMITE*60*1000){
       await sleep(netFail?Math.min(30000,3000*netFail):4000);
       try{
-        const rel=await api('/releases/tags/apk-'+id);
-        if(rel.ok){const as=(await rel.json()).assets||[],a=as.find(a=>/\.apk$/i.test(a.name));if(a){CON.done=true;await conFinish(sha,lastJob);conOk();notif('APK prête',cfg.name+' est compilée. Ouvre APK Studio pour la télécharger.');return succeed(a)}}
+        const rel=await api('/releases/tags/'+TG+id);
+        if(rel.ok){const as=(await rel.json()).assets||[],a=as.find(a=>EXT.test(a.name));window.__assets=as.filter(x=>EXT.test(x.name));if(a){CON.done=true;await conFinish(sha,lastJob);conOk();notif('APK prête',cfg.name+' est compilée. Ouvre APK Studio pour la télécharger.');return succeed(a)}}
         const rr=await api('/actions/runs?head_sha='+sha);
         if(!rr.ok&&[401,403,404].includes(rr.status))throw new Error('GitHub ('+rr.status+') : lecture des exécutions du workflow refusée. Le jeton doit avoir le droit « Actions : lecture » et le dépôt « '+repo+' » doit exister.');
         if(rr.ok){
@@ -3517,7 +3562,7 @@ async function suivre(id,sha,cfg,start){
           if(run){
             noRun=0;
             const jr=await api('/actions/runs/'+run.id+'/jobs');let job=null;
-            if(jr.ok){job=(await jr.json()).jobs[0];if(job){lastJob=job;if(job.steps){steps2phase(job.steps);conSteps(job);if(run.status!=='completed')conLive(job)}}}
+            if(jr.ok){job=pickJob((await jr.json()).jobs);if(job){lastJob=job;if(job.steps){steps2phase(job.steps);conSteps(job);if(run.status!=='completed')conLive(job)}}}
             if(run.status==='completed'&&run.conclusion!=='success'){notif('Compilation échouée',cfg.name+' : ouvre APK Studio pour voir l\u2019erreur.');return await conFail(run,job,id,cfg)}
             if(run.status==='completed'&&run.conclusion==='success'&&++okNoRel>4)throw new Error('Le build a réussi mais l\u2019APK est introuvable dans les releases du dépôt.');
           }else if(!noRun)noRun=Date.now();
@@ -3553,7 +3598,7 @@ async function reprendre(){
   token=$('token').value.trim()||(()=>{try{return sessionStorage.getItem('apk-pending-token')||''}catch(_){return ''}})();
   if(!repo||!token){clearPending();toast('Compilation en cours sur GitHub : reconnecte-toi dans Réglages pour la suivre.');return}
   try{
-    goTab('create');$('go').disabled=true;initProg();conInit();CON.t0=p.start;
+    goTab('create');$('go').disabled=true;PH=phasesPour(typeDe(p.cfg.type).plat||'android');initProg();conInit();CON.t0=p.start;
     conHeader(p.cfg,null,true,'reprise du suivi après fermeture de la page');
     conLog('↻ Reprise du suivi de la compilation '+p.id,'tk',hhmmss(Date.now()));
     setPhase(1);$('stat').textContent='Compilation en cours, suivi repris…';

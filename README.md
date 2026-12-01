@@ -41,3 +41,7 @@ Les workflows de compilation doivent rester synchronisés avec les types et les 
 Logiciel : Python, C#/.NET, C/C++, Java, Kotlin, Rust, Go, Electron, Tauri, Flutter, Qt, Godot, LÖVE. Apple : Swift/SwiftUI, Objective-C, Flutter, React Native/Expo, Kotlin Multiplatform*, .NET MAUI*, Capacitor, Godot*, Python (BeeWare)*. (*expérimental). Unity n'est pas branché (licence requise).
 
 Les scripts `desktop_build.sh` et `apple_build.sh` (dans `.github/scripts/`) contiennent la logique par langage. Les résultats sont publiés dans des releases `soft-<id>` et `apple-<id>`. Les builds Apple ne sont pas signés ; pour l'App Store ou un appareil, il faudra ajouter un certificat et un profil de provisionnement en secrets GitHub.
+
+### Interface Logiciel / Apple
+
+Les espaces **Logiciel** et **Apple** utilisent le même formulaire, la même zone ZIP, le même écran de progression et la même console de compilation que **Android**. Le langage du projet est détecté automatiquement à partir du contenu du ZIP (liste « Langage » modifiable à la main), puis il suffit de choisir les plateformes cibles. Détection : `Cargo.toml` (Rust), `go.mod` (Go), `pubspec.yaml` (Flutter), `*.csproj` (C#), `CMakeLists.txt` (C++ ou Qt), `package.json` (Electron, React Native, Capacitor), `*.xcodeproj` (Swift / Objective-C), `project.godot`, `main.lua`, `main.py`, etc.
