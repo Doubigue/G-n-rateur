@@ -30,3 +30,14 @@ Ce dépôt contient l'interface web `index.html` et les workflows GitHub Actions
 Publier le dépôt sur GitHub puis configurer les informations du dépôt et les secrets nécessaires dans les paramètres GitHub Actions. Les compilations sont déclenchées par les fichiers de demande créés par `index.html` dans `builds/<id>/`.
 
 Les workflows de compilation doivent rester synchronisés avec les types et les noms de fichiers définis dans `index.html`.
+
+## Langages Logiciel (PC) et Apple
+
+| Espace | Fichier de demande | Workflow | Plateformes |
+|---|---|---|---|
+| Logiciel | `desktop.json` | `build-desktop.yml` | Windows, Linux, macOS (un job par plateforme) |
+| Apple | `apple.json` | `build-apple.yml` | iOS/iPadOS et macOS (runner macOS, fichiers non signés) |
+
+Logiciel : Python, C#/.NET, C/C++, Java, Kotlin, Rust, Go, Electron, Tauri, Flutter, Qt, Godot, LÖVE. Apple : Swift/SwiftUI, Objective-C, Flutter, React Native/Expo, Kotlin Multiplatform*, .NET MAUI*, Capacitor, Godot*, Python (BeeWare)*. (*expérimental). Unity n'est pas branché (licence requise).
+
+Les scripts `desktop_build.sh` et `apple_build.sh` (dans `.github/scripts/`) contiennent la logique par langage. Les résultats sont publiés dans des releases `soft-<id>` et `apple-<id>`. Les builds Apple ne sont pas signés ; pour l'App Store ou un appareil, il faudra ajouter un certificat et un profil de provisionnement en secrets GitHub.

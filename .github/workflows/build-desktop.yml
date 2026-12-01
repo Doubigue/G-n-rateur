@@ -1,0 +1,133 @@
+name: Build Logiciel PC
+
+on:
+  push:
+    paths:
+      - 'builds/*/desktop.json'
+
+permissions:
+  contents: write
+
+jobs:
+  prep:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      dir: ${{ steps.m.outputs.dir }}
+      id: ${{ steps.m.outputs.id }}
+      lang: ${{ steps.m.outputs.lang }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - id: m
+        run: |
+          CFG=$(git diff-tree --no-commit-id --name-only -r HEAD | grep -E '^builds/[^/]+/desktop\.json$' | head -n1)
+          test -n "$CFG"
+          echo "dir=$(dirname "$CFG")" >> "$GITHUB_OUTPUT"
+          echo "id=$(basename "$(dirname "$CFG")")" >> "$GITHUB_OUTPUT"
+          echo "lang=$(jq -r .lang "$CFG")" >> "$GITHUB_OUTPUT"
+          M=$(jq -c '{include: [.targets[] | {os: ., runner: (if .=="windows" then "windows-latest" elif .=="macos" then "macos-14" else "ubuntu-24.04" end)}]}' "$CFG")
+          echo "matrix=$M" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: prep
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.prep.outputs.matrix) }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-dotnet@v4
+        if: needs.prep.outputs.lang == 'csharp'
+        with:
+          dotnet-version: '8.0.x'
+      - uses: actions/setup-java@v4
+        if: needs.prep.outputs.lang == 'java' || needs.prep.outputs.lang == 'kotlin'
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: actions/setup-node@v4
+        if: needs.prep.outputs.lang == 'electron' || needs.prep.outputs.lang == 'tauri'
+        with:
+          node-version: 20
+      - uses: actions/setup-go@v5
+        if: needs.prep.outputs.lang == 'go'
+        with:
+          go-version: stable
+      - uses: subosito/flutter-action@v2
+        if: needs.prep.outputs.lang == 'flutter'
+        with:
+          channel: stable
+      - uses: jurplel/install-qt-action@v4
+        if: needs.prep.outputs.lang == 'qt'
+      - uses: chickensoft-games/setup-godot@v2
+        if: needs.prep.outputs.lang == 'godot'
+        with:
+          include-templates: true
+      - name: Compiler
+        env:
+          DIR: ${{ needs.prep.outputs.dir }}
+          LANGID: ${{ needs.prep.outputs.lang }}
+        run: |
+          set -o pipefail
+          CFG="$DIR/desktop.json"
+          NAME=$(jq -r .name "$CFG" | iconv -f utf-8 -t ascii//TRANSLIT | tr -cs 'A-Za-z0-9' '-' | sed 's/^-//;s/-$//')
+          [ -n "$NAME" ] || NAME=app
+          bash .github/scripts/desktop_build.sh "$LANGID" "${{ matrix.os }}" "$NAME" "$GITHUB_WORKSPACE/$DIR/app.zip" "$GITHUB_WORKSPACE/out-${{ matrix.os }}" 2>&1 | tee "$GITHUB_WORKSPACE/log-${{ matrix.os }}.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result-${{ matrix.os }}
+          path: |
+            out-${{ matrix.os }}
+            log-${{ matrix.os }}.txt
+          if-no-files-found: ignore
+
+  publish:
+    needs: [prep, build]
+    if: always() && needs.prep.result == 'success'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: res
+      - name: Publier
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DIR: ${{ needs.prep.outputs.dir }}
+          ID: ${{ needs.prep.outputs.id }}
+        run: |
+          CF="$DIR/desktop.json"
+          NAME=$(jq -r .name "$CF"); VN=$(jq -r .version "$CF")
+          SLUG=$(echo "$NAME" | iconv -f utf-8 -t ascii//TRANSLIT | tr -cs 'A-Za-z0-9' '-' | sed 's/^-//;s/-$//'); [ -n "$SLUG" ] || SLUG=app
+          FILES=()
+          for D in res/result-*; do
+            [ -d "$D/out-$(basename "$D" | sed 's/result-//')" ] || continue
+            O=$(basename "$D" | sed 's/result-//')
+            if [ "$(ls -A "$D/out-$O" | grep -v '^IGNORE-' | wc -l)" -gt 0 ]; then
+              (cd "$D/out-$O" && zip -qr "$GITHUB_WORKSPACE/$SLUG-$VN-$O.zip" .)
+              FILES+=("$SLUG-$VN-$O.zip")
+            fi
+          done
+          if [ ${#FILES[@]} -gt 0 ]; then
+            NOTES=$(printf 'Version : %s\nType : desktop\nLangage : %s\nCibles : %s' "$VN" "$(jq -r .lang "$CF")" "$(jq -r '.targets|join(", ")' "$CF")")
+            bash .github/scripts/release_create.sh "soft-$ID" "${FILES[@]}" --title "$NAME" --notes "$NOTES"
+          else
+            mkdir -p "$DIR"
+            { echo "== Journal de compilation ($ID) =="; for L in res/result-*/log-*.txt; do [ -f "$L" ] && { echo "--- $L ---"; sed -E 's/\x1b\[[0-9;?]*[A-Za-z]//g' "$L" | tr -d '\r' | tail -n 200 | cut -c1-4000; }; done; } > "$DIR/build-error.txt"
+            git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+            git add -f "$DIR/build-error.txt"; git commit -qm "Journal d'erreur $ID [skip ci]" || true
+            git pull --rebase -q || true; git push -q || true
+            exit 1
+          fi
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git rm -rq "$DIR"; git commit -qm "Nettoyage $ID [skip ci]"; git pull --rebase -q || true; git push -q || true

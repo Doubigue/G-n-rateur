@@ -408,6 +408,19 @@ body.lb #toast{bottom:calc(env(safe-area-inset-bottom,0px) + 172px)}
 .android-back svg{width:18px;height:18px}
 @media(min-width:430px){.platform-grid{grid-template-columns:1fr}.platform-card{min-height:112px}}
 
+
+.lang-title{margin:0 0 6px;font-size:22px}
+.lang-sub{margin:0 0 16px;color:var(--lab);font-size:13px;line-height:1.5}
+.lang-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.lang-card{display:flex;flex-direction:column;gap:6px;width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--sh);color:var(--ink);text-align:left;cursor:pointer;font-family:inherit;transition:transform .16s,border-color .16s}
+.lang-card:active{transform:scale(.985)}
+.lang-card.on{border-color:var(--org)}
+.lang-card strong{font-size:15px;font-weight:700}
+.lang-card small{font-size:12px;line-height:1.45;color:var(--mut)}
+.lang-tags{display:flex;flex-wrap:wrap;gap:5px}
+.lang-tags i{font-style:normal;font-size:11px;padding:2px 8px;border-radius:99px;background:var(--line);color:var(--lab)}
+.lang-info{margin:14px 0 0;padding:14px 16px;border:1px dashed var(--org);border-radius:16px;font-size:13px;line-height:1.55;display:none}
+.lang-info b{display:block;margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -435,6 +448,13 @@ body.lb #toast{bottom:calc(env(safe-area-inset-bottom,0px) + 172px)}
       <span class="platform-copy"><strong>Apple</strong><small>Accéder aux outils de création pour l’écosystème Apple.</small></span><span class="platform-arrow" aria-hidden="true">›</span>
     </button>
   </div>
+</section>
+<section id="langHome" style="display:none">
+  <button type="button" class="android-back" id="langBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Accueil</button>
+  <h2 class="lang-title" id="langTitle"></h2>
+  <p class="lang-sub" id="langSub"></p>
+  <div class="lang-grid" id="langGrid"></div>
+  <div class="lang-info" id="langInfo"></div>
 </section>
 <section id="vForm" style="display:none">
   <button type="button" class="android-back" id="backHome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Accueil</button>
@@ -2164,17 +2184,127 @@ function goTab(n){
   scrollTo(0,0);
 }
 function showCreateHome(){
-  $('createHome').style.display='block';fv.style.display='none';pv.style.display='none';
+  $('createHome').style.display='block';fv.style.display='none';pv.style.display='none';$('langHome').style.display='none';
   scrollTo(0,0);
 }
 function showAndroidCreate(){
-  $('createHome').style.display='none';fv.style.display='block';
+  $('createHome').style.display='none';$('langHome').style.display='none';fv.style.display='block';
   scrollTo(0,0);
 }
+/* ---------- Langages PC (Logiciel) et Apple ---------- */
+const TL={windows:'Windows',linux:'Linux',macos:'macOS',ios:'iOS / iPadOS'};
+const PCT=['windows','linux','macos'];
+const LANGS={
+  pc:{kind:'desktop',wf:'Build Logiciel PC',tag:'soft-',titre:'Logiciel — choisir un langage',sub:'Compilation sur GitHub Actions pour Windows, Linux et macOS.',
+    liste:[
+      {id:'python',nom:'Python',fichier:'main.py (+ requirements.txt)',outil:'PyInstaller',desc:'Tkinter, PyQt, Kivy, Pygame…',ok:/(^|\/)main\.py$/i},
+      {id:'csharp',nom:'C# / .NET',fichier:'.csproj ou .sln',outil:'dotnet publish',desc:'WinForms/WPF (Windows seul), Avalonia, console.',ok:/\.(csproj|sln)$/i},
+      {id:'cpp',nom:'C / C++',fichier:'CMakeLists.txt ou Makefile',outil:'CMake / make',desc:'Logiciels natifs, SDL, SFML.',ok:/(^|\/)(CMakeLists\.txt|Makefile)$/i},
+      {id:'java',nom:'Java',fichier:'pom.xml ou build.gradle',outil:'Maven / Gradle',desc:'JavaFX, Swing (jar).',ok:/(^|\/)(pom\.xml|build\.gradle(\.kts)?)$/i},
+      {id:'kotlin',nom:'Kotlin (Compose Desktop)',fichier:'build.gradle.kts',outil:'Gradle',desc:'Interfaces Compose Multiplatform.',ok:/(^|\/)build\.gradle(\.kts)?$/i},
+      {id:'rust',nom:'Rust',fichier:'Cargo.toml',outil:'cargo build --release',desc:'egui, iced, Bevy…',ok:/(^|\/)Cargo\.toml$/i},
+      {id:'go',nom:'Go',fichier:'go.mod',outil:'go build',desc:'Fyne, Wails, outils.',ok:/(^|\/)go\.mod$/i},
+      {id:'electron',nom:'JavaScript / TypeScript (Electron)',fichier:'package.json',outil:'electron-builder',desc:'Applications de bureau web.',ok:/(^|\/)package\.json$/i},
+      {id:'tauri',nom:'Tauri (Web + Rust)',fichier:'src-tauri/tauri.conf.json',outil:'tauri build',desc:'Applications web légères.',ok:/tauri\.conf\.json$/i},
+      {id:'flutter',nom:'Flutter Desktop (Dart)',fichier:'pubspec.yaml',outil:'flutter build',desc:'Même code Flutter pour le bureau.',ok:/(^|\/)pubspec\.yaml$/i},
+      {id:'qt',nom:'Qt (C++ / Python)',fichier:'CMakeLists.txt ou main.py',outil:'CMake + Qt / PyInstaller',desc:'Interfaces natives.',ok:/(^|\/)(CMakeLists\.txt|main\.py)$/i},
+      {id:'godot',nom:'Godot (GDScript / C#)',fichier:'project.godot',outil:'Export Godot',desc:'Jeux et applications 2D/3D.',ok:/(^|\/)project\.godot$/i},
+      {id:'love',nom:'LÖVE (Lua)',fichier:'main.lua',outil:'zip .love',desc:'Jeux 2D (exe fusionné pour Windows).',ok:/(^|\/)main\.lua$/i}
+    ].map(l=>Object.assign({cibles:PCT},l))},
+  apple:{kind:'apple',wf:'Build Apple',tag:'apple-',titre:'Apple — choisir un langage',sub:'Compilation sur un runner macOS. Les fichiers produits ne sont pas signés : un compte Apple Developer reste nécessaire pour les installer sur un appareil (ou les re-signer avec AltStore/Sideloadly).',
+    liste:[
+      {id:'swift',nom:'Swift / SwiftUI',cibles:['ios','macos'],fichier:'.xcodeproj, .xcworkspace ou Package.swift',outil:'xcodebuild',desc:'Langage officiel d’Apple.',ok:/(project\.pbxproj|contents\.xcworkspacedata|(^|\/)Package\.swift)$/i},
+      {id:'objc',nom:'Objective-C',cibles:['ios','macos'],fichier:'.xcodeproj',outil:'xcodebuild',desc:'Projets Apple existants.',ok:/project\.pbxproj$/i},
+      {id:'flutter',nom:'Flutter (Dart)',cibles:['ios','macos'],fichier:'pubspec.yaml',outil:'flutter build',desc:'Un code pour Android et Apple.',ok:/(^|\/)pubspec\.yaml$/i},
+      {id:'reactnative',nom:'React Native / Expo',cibles:['ios'],fichier:'package.json',outil:'Expo prebuild + xcodebuild',desc:'JavaScript / TypeScript mobile.',ok:/(^|\/)package\.json$/i},
+      {id:'kmp',nom:'Kotlin Multiplatform',cibles:['ios','macos'],exp:1,fichier:'settings.gradle.kts + iosApp/',outil:'Gradle + xcodebuild',desc:'Logique partagée Android / Apple.',ok:/(^|\/)settings\.gradle(\.kts)?$/i},
+      {id:'maui',nom:'C# (.NET MAUI)',cibles:['ios','macos'],exp:1,fichier:'.csproj',outil:'dotnet build',desc:'Applications .NET.',ok:/\.csproj$/i},
+      {id:'capacitor',nom:'Web (Capacitor / Ionic / Cordova)',cibles:['ios'],fichier:'index.html ou package.json',outil:'Capacitor + xcodebuild',desc:'Site ou HTML5 en application iOS.',ok:/(^|\/)(index\.html|package\.json)$/i},
+      {id:'godot',nom:'Godot (GDScript / C#)',cibles:['ios','macos'],exp:1,fichier:'project.godot',outil:'Export Godot',desc:'Jeux 2D/3D.',ok:/(^|\/)project\.godot$/i},
+      {id:'python',nom:'Python (BeeWare)',cibles:['ios','macos'],exp:1,fichier:'pyproject.toml',outil:'Briefcase',desc:'Applications Python natives.',ok:/(^|\/)pyproject\.toml$/i},
+      {id:'unity',nom:'Unity (C#)',cibles:['ios'],off:1,fichier:'Assets/ + ProjectSettings/',outil:'—',desc:'Indisponible : exige une licence Unity (secret GitHub) non gérée ici.',ok:/ProjectSettings\//i}
+    ]}
+};
+function showLangs(kind){
+  const L=LANGS[kind];
+  $('createHome').style.display='none';fv.style.display='none';pv.style.display='none';$('langHome').style.display='block';
+  $('langTitle').textContent=L.titre;$('langSub').textContent=L.sub;$('langInfo').style.display='none';
+  const g=$('langGrid');g.innerHTML='';
+  L.liste.forEach(l=>{
+    const b=document.createElement('button');b.type='button';b.className='lang-card';
+    const n=document.createElement('strong');n.textContent=l.nom+(l.exp?' (expérimental)':'')+(l.off?' (indisponible)':'');
+    const t=document.createElement('div');t.className='lang-tags';
+    l.cibles.forEach(c=>{const i=document.createElement('i');i.textContent=TL[c];t.appendChild(i)});
+    const d=document.createElement('small');d.textContent=l.desc;
+    b.append(n,t,d);
+    if(l.off)b.style.opacity='.55';
+    b.onclick=()=>{
+      if(l.off){toast(l.desc);return}
+      g.querySelectorAll('.lang-card').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+      ouvrirLangue(L,l);
+    };
+    g.appendChild(b);
+  });
+  scrollTo(0,0);
+}
+function ouvrirLangue(L,l){
+  const inf=$('langInfo');inf.style.display='block';
+  inf.innerHTML='<b></b><small class="h" id="lgReq"></small><label for="lgName">Nom</label><input id="lgName" maxlength="40" placeholder="Mon logiciel" autocomplete="off"><div class="row"><div><label for="lgVer">Version</label><input id="lgVer" value="1.0.0" pattern="[0-9A-Za-z.\\-]+"></div><div id="lgBidBox"><label for="lgBid">Identifiant (bundle ID)</label><input id="lgBid" value="com.doubigue.app" autocapitalize="none"></div></div><div id="lgTargets"></div><label class="drop" for="lgZip" style="margin-top:10px"><b id="lgZn">Déposer le projet (ZIP)</b><span>40 Mo max</span><input id="lgZip" type="file" accept=".zip,application/zip"></label><button type="button" class="cta" id="lgGo" style="margin-top:12px">Compiler</button><p id="lgStat" class="h" aria-live="polite" style="margin-top:10px"></p><div id="lgLinks"></div>';
+  inf.querySelector('b').textContent=l.nom;
+  $('lgReq').textContent='Fichier attendu : '+l.fichier+' · Outil : '+l.outil;
+  $('lgBidBox').style.display=L.kind==='apple'?'':'none';
+  const tb=$('lgTargets');
+  l.cibles.forEach(c=>{const lb=document.createElement('label');lb.className='sw';const ip=document.createElement('input');ip.type='checkbox';ip.value=c;ip.checked=true;ip.name='lgT';lb.append(ip,document.createElement('i'),document.createTextNode(TL[c]));tb.appendChild(lb)});
+  $('lgZip').onchange=()=>{const f=$('lgZip').files[0];if(f)$('lgZn').textContent=f.name};
+  $('lgGo').onclick=()=>compilerLangue(L,l);
+  inf.scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function compilerLangue(L,l){
+  const st=$('lgStat'),go=$('lgGo'),lk=$('lgLinks');lk.innerHTML='';
+  try{
+    repo=$('repo').value.trim();token=$('token').value.trim();
+    if(!repo||!token){goTab('set');throw new Error('Renseigne ton dépôt et ton jeton dans Réglages.')}
+    const name=$('lgName').value.trim();if(!name)throw new Error('Entre un nom.');
+    const f=$('lgZip').files[0];if(!f)throw new Error('Choisis un fichier ZIP.');
+    if(f.size>40*1048576)throw new Error('ZIP trop volumineux (40 Mo max).');
+    const targets=[...document.querySelectorAll('input[name=lgT]:checked')].map(c=>c.value);
+    if(!targets.length)throw new Error('Choisis au moins une plateforme.');
+    const z=await JSZip.loadAsync(f).catch(()=>{throw new Error('ZIP invalide.')});
+    const noms=Object.keys(z.files).filter(n=>!n.startsWith('__MACOSX'));
+    if(!noms.some(n=>l.ok.test(n)))throw new Error('Fichier du projet introuvable dans le ZIP ('+l.fichier+').');
+    go.disabled=true;
+    const id=Date.now().toString(36),dir='builds/'+id+'/';
+    const cfg={name,version:$('lgVer').value.trim()||'1.0.0',lang:l.id,targets,type:L.kind};
+    if(L.kind==='apple')cfg.bundleId=$('lgBid').value.trim()||'com.doubigue.app';
+    st.textContent='Envoi de l\'archive…';
+    await put(dir+'app.zip',await fileB64(f),'Build '+id+' : archive');
+    st.textContent='Lancement de la compilation…';
+    const res=await put(dir+L.kind+'.json',b64(new TextEncoder().encode(JSON.stringify(cfg,null,2))),'Build '+id+' : '+name);
+    const t0=Date.now();
+    lk.innerHTML='';const a=document.createElement('a');a.href='https://github.com/'+repo+'/actions';a.target='_blank';a.rel='noopener';a.textContent='Suivre sur GitHub Actions';lk.appendChild(a);
+    for(;;){
+      await sleep(15000);
+      const min=Math.floor((Date.now()-t0)/60000);
+      st.textContent='Compilation en cours… '+min+' min (laisse cette page ouverte).';
+      const r=await api('/releases/tags/'+L.tag+id);
+      if(r.ok){
+        const j=await r.json();st.textContent='Terminé ✓ '+(j.assets||[]).length+' fichier(s) publié(s).';
+        lk.innerHTML='';
+        (j.assets||[]).forEach(x=>{const e=document.createElement('a');e.href=x.browser_download_url;e.target='_blank';e.rel='noopener';e.textContent='⬇ '+x.name;e.style.display='block';lk.appendChild(e)});
+        const rl=document.createElement('a');rl.href=j.html_url;rl.target='_blank';rl.rel='noopener';rl.textContent='Page de la release';rl.style.display='block';lk.appendChild(rl);
+        toast('Compilation terminée');break}
+      const er=await ghFile('builds/'+id+'/build-error.txt');
+      if(er){st.textContent='Échec de la compilation. Fin du journal :';const pre=document.createElement('pre');pre.style.cssText='white-space:pre-wrap;font-size:11px;max-height:260px;overflow:auto';pre.textContent=er.split('\n').slice(-40).join('\n');lk.appendChild(pre);break}
+      if(Date.now()-t0>90*60000){st.textContent='Délai dépassé : vérifie GitHub Actions.';break}
+    }
+  }catch(e){st.textContent=e.message||String(e)}
+  finally{go.disabled=false}
+}
+$('langBack').onclick=showCreateHome;
 $('platformAndroid').onclick=showAndroidCreate;
 $('backHome').onclick=showCreateHome;
-$('platformSoftware').onclick=()=>toast('La création de logiciels sera ajoutée dans une prochaine version.');
-$('platformApple').onclick=()=>toast('Les outils Apple seront ajoutés dans une prochaine version.');
+$('platformSoftware').onclick=()=>showLangs('pc');
+$('platformApple').onclick=()=>showLangs('apple');
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{goTab(b.dataset.t);if(b.dataset.t==='create')showCreateHome()});
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
 function sauverCx(){try{if($('rem').checked){localStorage.setItem('apk-repo',$('repo').value.trim());localStorage.setItem('apk-token',$('token').value.trim());localStorage.setItem('apk-git-token',$('gtoken').value.trim())}else{localStorage.removeItem('apk-repo');localStorage.removeItem('apk-token');localStorage.removeItem('apk-git-token')}}catch(_){}}

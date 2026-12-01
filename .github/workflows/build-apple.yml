@@ -1,0 +1,79 @@
+name: Build Apple
+
+on:
+  push:
+    paths:
+      - 'builds/*/apple.json'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-14
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Détecter la demande
+        run: |
+          CFG=$(git diff-tree --no-commit-id --name-only -r HEAD | grep -E '^builds/[^/]+/apple\.json$' | head -n1)
+          test -n "$CFG"
+          echo "DIR=$(dirname "$CFG")" >> "$GITHUB_ENV"
+          echo "ID=$(basename "$(dirname "$CFG")")" >> "$GITHUB_ENV"
+          echo "LANGID=$(jq -r .lang "$CFG")" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        if: env.LANGID == 'reactnative' || env.LANGID == 'capacitor'
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        if: env.LANGID == 'kmp'
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: actions/setup-dotnet@v4
+        if: env.LANGID == 'maui'
+        with:
+          dotnet-version: '8.0.x'
+      - uses: subosito/flutter-action@v2
+        if: env.LANGID == 'flutter'
+        with:
+          channel: stable
+      - uses: chickensoft-games/setup-godot@v2
+        if: env.LANGID == 'godot'
+        with:
+          include-templates: true
+      - name: Compiler
+        run: |
+          set -o pipefail
+          CFG="$DIR/apple.json"
+          NAME=$(jq -r .name "$CFG" | iconv -f utf-8 -t ascii//TRANSLIT | tr -cs 'A-Za-z0-9' '-' | sed 's/^-//;s/-$//'); [ -n "$NAME" ] || NAME=app
+          BID=$(jq -r .bundleId "$CFG")
+          : > "$GITHUB_WORKSPACE/build.log"
+          for T in $(jq -r '.targets[]' "$CFG"); do
+            bash .github/scripts/apple_build.sh "$LANGID" "$T" "$NAME" "$GITHUB_WORKSPACE/$DIR/app.zip" "$GITHUB_WORKSPACE/out" "$BID" 2>&1 | tee -a "$GITHUB_WORKSPACE/build.log"
+          done
+      - name: Publier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          CF="$DIR/apple.json"
+          NAME=$(jq -r .name "$CF"); VN=$(jq -r .version "$CF")
+          FILES=(); for F in out/*; do [ -e "$F" ] && FILES+=("$F"); done
+          [ ${#FILES[@]} -gt 0 ] || { echo "Aucun fichier produit."; exit 1; }
+          NOTES=$(printf 'Version : %s\nType : apple\nLangage : %s\nCibles : %s\nNote : fichiers non signés (signature Apple Developer requise pour installer sur un appareil).' "$VN" "$LANGID" "$(jq -r '.targets|join(", ")' "$CF")")
+          bash .github/scripts/release_create.sh "apple-$ID" "${FILES[@]}" --title "$NAME" --notes "$NOTES"
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git rm -rq "$DIR"; git commit -qm "Nettoyage $ID [skip ci]"; git pull --rebase -q || true; git push -q || true
+      - name: Enregistrer le journal d'erreur
+        if: failure()
+        run: |
+          [ -n "$DIR" ] || exit 0
+          { echo "== Journal de compilation ($ID) =="; [ -f build.log ] && sed -E 's/\x1b\[[0-9;?]*[A-Za-z]//g' build.log | tr -d '\r' | tail -n 400 | cut -c1-4000 || echo "Aucun journal."; } > "$DIR/build-error.txt"
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add -f "$DIR/build-error.txt"; git commit -qm "Journal d'erreur $ID [skip ci]" || exit 0
+          git pull --rebase -q || true; git push -q || true
