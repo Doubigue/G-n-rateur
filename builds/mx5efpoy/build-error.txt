@@ -1,0 +1,279 @@
+== Journal de compilation (mx5efpoy) ==
+Source prête : /home/runner/work/G-n-rateur/G-n-rateur/builds/mx5efpoy/app.zip | icône : False
+Module Gradle : /home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/build.gradle.kts | applicationId = com.doubigue.apkstudio1 | version = 1.0.0 (1)
+Manifeste : /home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/AndroidManifest.xml
+MODULE=/home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app
+Onglet Fonction : désactivé (Description.md, Captures et Animation ne sont pas inclus)
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+WARNING: We recommend using a newer Android Gradle plugin to use compileSdk = 35
+
+This Android Gradle plugin (8.5.2) was tested up to compileSdk = 34.
+
+You are strongly encouraged to update your project to use a newer
+Android Gradle plugin that has been tested with compileSdk = 35.
+
+If you are already using the latest version of the Android Gradle plugin,
+you may need to wait until a newer version with support for compileSdk = 35 is available.
+
+For more information refer to the compatibility table:
+https://d.android.com/r/tools/api-level-support
+
+To suppress this warning, add/update
+    android.suppressUnsupportedCompileSdk=35
+to this project's gradle.properties.
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors
+> Task :app:generateDebugBuildConfig
+> Task :app:generateDebugResValues
+> Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:mergeDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:parseDebugLocalResources
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
+> Task :app:javaPreCompileDebug
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:desugarDebugFileDependencies
+> Task :app:processDebugResources
+> Task :app:checkDebugDuplicateClasses
+> Task :app:mergeDebugStartupProfile
+> Task :app:compileDebugKotlin
+> Task :app:mergeExtDexDebug
+
+> Task :app:compileDebugKotlin FAILED
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/data/github/GitHubRepository.kt:89:62 Expecting '"'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/data/github/GitHubRepository.kt:89:62 Expecting ','
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/data/github/GitHubRepository.kt:90:5 Expecting ','
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/data/github/GitHubRepository.kt:90:17 Expecting ','
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/data/github/GitHubRepository.kt:91:5 Expecting ','
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/data/github/GitHubRepository.kt:91:7 Expecting '"'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/data/github/GitHubRepository.kt:92:17 Expecting ')'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/data/github/GitHubRepository.kt:92:29 Expecting an element
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/data/github/GitHubRepository.kt:92:37 Expecting an element
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/data/github/GitHubRepository.kt:92:52 Expecting ')'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/data/github/GitHubRepository.kt:92:52 Unexpected tokens (use ';' to separate expressions on the same line)
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/data/github/GitHubRepository.kt:89:53 None of the following functions can be called with the arguments supplied: 
+public inline fun CharSequence.replace(regex: Regex, noinline transform: (MatchResult) -> CharSequence): String defined in kotlin.text
+public inline fun CharSequence.replace(regex: Regex, replacement: String): String defined in kotlin.text
+public fun String.replace(oldChar: Char, newChar: Char, ignoreCase: Boolean = ...): String defined in kotlin.text
+public fun String.replace(oldValue: String, newValue: String, ignoreCase: Boolean = ...): String defined in kotlin.text
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/data/github/GitHubRepository.kt:92:45 Unresolved reference: cleaned
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/data/github/GitHubRepository.kt:93:17 Unresolved reference: decoded
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:70:70 Expecting ','
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:70:80 Expecting ')'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:70:80 Unexpected tokens (use ';' to separate expressions on the same line)
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:149:38 Expecting ')'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:149:43 Expecting an element
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:149:44 Expecting ')
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:149:50 Unexpected tokens (use ';' to separate expressions on the same line)
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:150:25 Expecting ','
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:150:35 Expecting an element
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:150:36 Expecting ')'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:150:44 Expecting an element
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:150:45 Expecting ')
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:150:51 Expecting an element
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:150:52 Unexpected tokens (use ';' to separate expressions on the same line)
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:152:13 Expecting an element
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:46:43 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:47:40 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:48:43 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:49:44 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:49:53 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:50:40 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:52:50 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:55:36 Illegal escape: '\s'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:55:46 Illegal escape: '\s'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:55:60 Illegal escape: '\s'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:60:54 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:61:54 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:62:53 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:62:74 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:68:35 Unresolved reference: three
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:68:35 Unsupported [literal prefixes and suffixes]
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:68:41 Illegal escape: '\s'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:69:43 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:70:17 None of the following functions can be called with the arguments supplied: 
+public constructor Regex(pattern: String, options: Set<RegexOption>) defined in kotlin.text.Regex
+public constructor Regex(pattern: String, option: RegexOption) defined in kotlin.text.Regex
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:70:38 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:70:47 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:70:56 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:70:63 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:70:70 Too many characters in a character literal '']three["''
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:71:41 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:71:50 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:71:59 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:71:66 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:77:31 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:77:42 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:77:49 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:83:27 Illegal escape: '\s'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:83:36 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:95:43 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:96:40 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:97:36 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:97:42 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:98:41 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:99:38 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:100:43 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:101:31 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:102:39 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:104:55 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:104:64 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:112:39 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:117:59 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:120:36 Illegal escape: '\s'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:120:39 Illegal escape: '\('
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:120:41 Illegal escape: '\s'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:126:43 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:128:50 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:138:43 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:144:43 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:146:54 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:149:23 Expression '""' of type 'String' cannot be invoked as a function. The function 'invoke()' is not found
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:149:26 Unresolved reference: react
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:149:32 Unresolved reference: native
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:149:45 Illegal escape: '\s'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:150:26 Unresolved reference: capacitor
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:150:46 Unresolved reference: ionic
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:151:50 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:151:58 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:151:67 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:151:78 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:151:86 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:153:17 'return' is not allowed here
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:157:31 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:159:62 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:159:71 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:160:56 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:160:65 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:170:45 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:172:47 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:173:39 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:173:57 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:173:87 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:175:46 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:176:45 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/LanguageDetector.kt:180:41 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/ZipInspector.kt:22:20 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/ZipInspector.kt:22:30 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/ZipInspector.kt:22:44 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/ZipInspector.kt:22:61 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/ZipInspector.kt:22:72 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/ZipInspector.kt:22:81 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/ZipInspector.kt:22:97 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/ZipInspector.kt:22:106 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/ZipInspector.kt:22:123 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/ZipInspector.kt:22:137 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/ZipInspector.kt:26:55 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/detector/ZipInspector.kt:29:45 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/BuildLogDiagnostics.kt:22:41 Expecting '"'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/BuildLogDiagnostics.kt:22:41 Expecting ','
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/BuildLogDiagnostics.kt:23:3 Expecting '"'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/BuildLogDiagnostics.kt:24:9 Expecting ')'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/BuildLogDiagnostics.kt:24:24 Expecting an element
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/BuildLogDiagnostics.kt:24:30 Expecting an element
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/BuildLogDiagnostics.kt:25:50 Expecting '"'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/BuildLogDiagnostics.kt:25:50 Expecting ','
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/BuildLogDiagnostics.kt:26:31 Expecting ','
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/BuildLogDiagnostics.kt:28:9 Expecting ')'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/BuildLogDiagnostics.kt:24:13 Unresolved reference: errorLines
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/BuildLogDiagnostics.kt:24:53 Unresolved reference: it
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/BuildLogDiagnostics.kt:24:80 Unresolved reference. None of the following candidates is applicable because of receiver type mismatch: 
+public fun <T> Array<out TypeVariable(T)>.takeLast(n: Int): List<TypeVariable(T)> defined in kotlin.collections
+public fun BooleanArray.takeLast(n: Int): List<Boolean> defined in kotlin.collections
+public fun ByteArray.takeLast(n: Int): List<Byte> defined in kotlin.collections
+public fun CharArray.takeLast(n: Int): List<Char> defined in kotlin.collections
+public fun CharSequence.takeLast(n: Int): CharSequence defined in kotlin.text
+public fun DoubleArray.takeLast(n: Int): List<Double> defined in kotlin.collections
+public fun FloatArray.takeLast(n: Int): List<Float> defined in kotlin.collections
+public fun IntArray.takeLast(n: Int): List<Int> defined in kotlin.collections
+public fun LongArray.takeLast(n: Int): List<Long> defined in kotlin.collections
+public fun ShortArray.takeLast(n: Int): List<Short> defined in kotlin.collections
+public fun String.takeLast(n: Int): String defined in kotlin.text
+public fun UByteArray.takeLast(n: Int): List<UByte> defined in kotlin.collections
+public fun UIntArray.takeLast(n: Int): List<UInt> defined in kotlin.collections
+public fun ULongArray.takeLast(n: Int): List<ULong> defined in kotlin.collections
+public fun UShortArray.takeLast(n: Int): List<UShort> defined in kotlin.collections
+public fun <T> List<TypeVariable(T)>.takeLast(n: Int): List<TypeVariable(T)> defined in kotlin.collections
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/BuildLogDiagnostics.kt:25:25 Unresolved reference: errorLines
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/BuildLogDiagnostics.kt:25:25 Variable expected
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/BuildLogDiagnostics.kt:25:25 Assignments are not expressions, and only expressions are allowed in this context
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/BuildLogDiagnostics.kt:26:15 Unresolved reference: Erreur
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/BuildLogDiagnostics.kt:26:15 Unsupported [literal prefixes and suffixes]
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/BuildLogDiagnostics.kt:26:22 Unresolved reference: lors
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/BuildLogDiagnostics.kt:26:30 Unresolved reference: l
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/BuildLogDiagnostics.kt:26:31 Incorrect character literal
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/BuildLogDiagnostics.kt:28:14 Unresolved reference: cause
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/BuildLogDiagnostics.kt:28:21 Unresolved reference: fix
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/BuildLogDiagnostics.kt:50:29 Unresolved reference: cause
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/BuildLogDiagnostics.kt:51:28 Unresolved reference: fix
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/ReleaseNotesParser.kt:17:37 Illegal escape: '\s'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/ReleaseNotesParser.kt:17:41 Illegal escape: '\s'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/ReleaseNotesParser.kt:19:30 Illegal escape: '\s'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/ReleaseNotesParser.kt:23:31 Illegal escape: '\s'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/ReleaseNotesParser.kt:23:35 Illegal escape: '\s'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/ReleaseNotesParser.kt:23:40 Illegal escape: '\w'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/ReleaseNotesParser.kt:27:38 Illegal escape: '\s'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/ReleaseNotesParser.kt:27:42 Illegal escape: '\s'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/ReleaseNotesParser.kt:31:36 Illegal escape: '\s'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/ReleaseNotesParser.kt:31:40 Illegal escape: '\s'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/ReleaseNotesParser.kt:47:35 Illegal escape: '\s'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/ReleaseNotesParser.kt:47:39 Illegal escape: '\s'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/domain/parser/ReleaseNotesParser.kt:47:42 Illegal escape: '\{'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/ui/screens/build/BuildViewModel.kt:296:43 Expecting '"'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/ui/screens/build/BuildViewModel.kt:296:43 Expecting ','
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/ui/screens/build/BuildViewModel.kt:297:8 Expecting an expression
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/ui/screens/build/BuildViewModel.kt:297:8 Expecting ')'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/ui/screens/build/BuildViewModel.kt:297:23 Expecting member declaration
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/ui/screens/build/BuildViewModel.kt:297:25 Expecting member declaration
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/ui/screens/build/BuildViewModel.kt:297:26 Expecting member declaration
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/ui/screens/build/BuildViewModel.kt:297:38 Expecting member declaration
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/ui/screens/build/BuildViewModel.kt:297:39 Expecting member declaration
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/ui/screens/build/BuildViewModel.kt:297:41 Expecting member declaration
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/ui/screens/build/BuildViewModel.kt:297:26 Function declaration must have a name
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/ui/screens/build/BuildViewModel.kt:297:27 Unresolved reference: it
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/ui/screens/create/CreateViewModel.kt:85:62 Illegal escape: '\.'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/ui/screens/editor/EditorScreen.kt:149:40 Expecting an expression
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/ui/screens/editor/EditorScreen.kt:149:40 Expecting ')'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/ui/screens/editor/EditorScreen.kt:149:41 Property getter or setter expected
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/ui/screens/editor/EditorScreen.kt:149:31 None of the following functions can be called with the arguments supplied: 
+internal constructor Regex(nativePattern: Pattern) defined in kotlin.text.Regex
+public constructor Regex(pattern: String) defined in kotlin.text.Regex
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/ui/screens/editor/EditorScreen.kt:159:38 Overload resolution ambiguity: 
+public inline fun <T> Iterable<TypeVariable(T)>.forEach(action: (TypeVariable(T)) -> Unit): Unit defined in kotlin.collections
+public inline fun <K, V> Map<out TypeVariable(K), TypeVariable(V)>.forEach(action: (Map.Entry<TypeVariable(K), TypeVariable(V)>) -> Unit): Unit defined in kotlin.collections
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/ui/screens/editor/EditorScreen.kt:159:48 Cannot infer a type for this parameter. Please specify it explicitly.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/ui/screens/firebase/FirebaseViewModel.kt:96:79 Unresolved reference: pageSize
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/ui/screens/firebase/FirebaseViewModel.kt:96:79 Unsupported [literal prefixes and suffixes]
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/ui/screens/firebase/FirebaseViewModel.kt:145:79 Unresolved reference: returnUserInfo
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/java/com/apkstudio/app/ui/screens/firebase/FirebaseViewModel.kt:145:79 Unsupported [literal prefixes and suffixes]
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1796172103350.json
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 2m 4s
+24 actionable tasks: 24 executed
