@@ -1,0 +1,9 @@
+== Journal de compilation (mx5jrz1d) ==
+Source prête : /home/runner/work/G-n-rateur/G-n-rateur/builds/mx5jrz1d/app.zip | icône : False
+Module Gradle : /home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/build.gradle.kts | applicationId = com.doubigue.apkstudio1 | version = 1.0.5 (6)
+Manifeste : /home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app/src/main/AndroidManifest.xml
+MODULE=/home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/app
+Onglet Fonction : désactivé (Description.md, Captures et Animation ne sont pas inclus)
+ERREUR : /home/runner/work/G-n-rateur/G-n-rateur/work/src/APK-Studio-Android/gradle/wrapper/gradle-wrapper.jar est introuvable.
+Générez-le une fois avec : sh scripts/generate-wrapper.sh
+(ou ouvrez le projet dans Android Studio et lancez « gradle wrapper »).
