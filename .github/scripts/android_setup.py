@@ -976,6 +976,65 @@ def aligner_compile_sdk():
 if kind == 'flutter':
     print('compileSdk des plugins aligné dans :', aligner_compile_sdk())
 
+# ---------- Obfuscation (R8/ProGuard) : case « Obfuscation du code » du formulaire ----------
+# Capacitor fournit déjà ses règles ProGuard (consumerProguardFiles dans capacitor-android),
+# donc les plugins (@capacitor/*) et nos classes (gardées ci-dessous) survivent à la réduction.
+if kind == 'capacitor' and cfg.get('obfuscate', True) is True:
+    for f in glob.glob('android/app/build.gradle*'):
+        t = open(f, encoding='utf-8').read()
+        if 'Ajouté par le générateur : obfuscation' in t:
+            continue
+        kts = f.endswith('.kts')
+        # bloc release { ... } sans accolade imbriquée (vrai dans le gabarit Capacitor) : on
+        # réécrit son contenu plutôt que d'empiler une ligne après l'autre existante
+        # (Gradle exécute dans l'ordre : "minifyEnabled true" puis "...false" annulerait l'activation).
+        m = re.search(r'(release\s*\{)([^{}]*)(\})', t)
+        if not m:
+            continue
+        body = m.group(2).rstrip()
+        if kts:
+            body = re.sub(r'isMinifyEnabled\s*=\s*false', 'isMinifyEnabled = true', body)
+            if 'isMinifyEnabled' not in body:
+                body += '\n            isMinifyEnabled = true'
+            if 'isShrinkResources' not in body:
+                body += '\n            isShrinkResources = true'
+            if 'signingConfig' not in body:
+                body += '\n            signingConfig = signingConfigs.getByName("debug")'
+        else:
+            body = re.sub(r'minifyEnabled\s*false', 'minifyEnabled true', body)
+            if 'minifyEnabled' not in body:
+                body += '\n            minifyEnabled true'
+            if 'shrinkResources' not in body:
+                body += '\n            shrinkResources true'
+            if 'signingConfig' not in body:
+                body += '\n            signingConfig signingConfigs.debug'
+        body = '\n            // Ajouté par le générateur : obfuscation' + body + '\n        '
+        t2 = t[:m.start()] + m.group(1) + body + m.group(3) + t[m.end():]
+        if t2 != t:
+            open(f, 'w', encoding='utf-8').write(t2)
+    os.makedirs('android/app', exist_ok=True)
+    pgo = 'android/app/proguard-rules.pro'
+    pgo_marker = 'Ajouté par le générateur : obfuscation (R8/ProGuard)'
+    pgo_deja = os.path.exists(pgo) and pgo_marker in open(pgo, encoding='utf-8').read()
+    if not pgo_deja:
+        with open(pgo, 'a', encoding='utf-8') as f:
+            f.write(
+                '\n# ' + pgo_marker + '\n'
+                '-keep class com.getcapacitor.** { *; }\n'
+                '-keep class com.capacitorjs.** { *; }\n'
+                '-keep public class * extends com.getcapacitor.Plugin { *; }\n'
+                '-keep @com.getcapacitor.annotation.CapacitorPlugin public class * {\n'
+                '    @com.getcapacitor.annotation.PermissionCallback <methods>;\n'
+                '    @com.getcapacitor.annotation.ActivityCallback <methods>;\n'
+                '    @com.getcapacitor.annotation.Permission <methods>;\n'
+                '    @com.getcapacitor.PluginMethod public <methods>;\n'
+                '}\n'
+                '-keep public class * extends org.apache.cordova.CordovaPlugin { *; }\n'
+                '-dontwarn **\n')
+    print('Obfuscation activée (build release, minifyEnabled + shrinkResources)')
+elif kind == 'capacitor':
+    print('Obfuscation désactivée (case décochée) : build debug, code non minifié')
+
 print('Autorisations :', groups or '(aucune supplémentaire)', '| partage :', share, '| demande au démarrage :', ask)
 
 # ---------- Flutter : notifications/alarmes (flutter_local_notifications) ----------

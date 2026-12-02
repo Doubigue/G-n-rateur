@@ -49,3 +49,9 @@ Les espaces **Logiciel** et **Apple** utilisent le même formulaire, la même zo
 ## Onglet Actions
 
 L'onglet **Actions** de l'application reprend les exécutions GitHub Actions du dépôt configuré dans Réglages : liste filtrable (en cours, échecs, réussis), détail d'une exécution avec ses jobs et ses étapes, journal de chaque job (copiable, avec filtre « erreurs seulement »), et boutons **Relancer**, **Relancer les jobs échoués** et **Annuler**. La liste se met à jour toute seule tant qu'une exécution est en cours. Le jeton doit avoir le droit « Actions : lecture » (et « Actions : écriture » pour relancer ou annuler).
+
+## Obfuscation du code (Android)
+
+Dans le panneau « Autorisations » du formulaire Android, la case **Obfuscation du code** (cochée par défaut) active R8/ProGuard : le code est réduit et renommé, et les ressources inutilisées sont retirées, ce qui complique la rétro-ingénierie et diminue la taille de l'APK. L'application reste installée avec la même clé de signature que d'habitude (les mises à jour continuent de s'installer par-dessus l'ancienne version).
+
+Décoche cette case si une compilation échoue à cause d'elle (bibliothèque tierce incompatible, par exemple) : l'application sera alors compilée normalement, sans obfuscation.

@@ -548,7 +548,8 @@ body.lb #toast{bottom:calc(env(safe-area-inset-bottom,0px) + 172px)}
       <label class="sw"><input id="ask" type="checkbox" checked><i></i>Demander les autorisations au premier lancement</label>
       <label class="sw"><input id="omni" type="checkbox" checked><i></i>Modifier le code avec OmniCode Studio (si installé)</label>
       <label class="sw" id="foncSw"><input id="fonc" type="checkbox" checked><i></i>Inclure l'onglet « Fonction » (description, captures, animation)</label>
-      <small class="h">Le bouton Partager d'Android listera l'application. « Tous les fichiers » ouvre un réglage Android à la première ouverture.</small>
+      <label class="sw"><input id="obfus" type="checkbox" checked><i></i>Obfuscation du code (protège contre la rétro-ingénierie, réduit la taille)</label>
+      <small class="h">Le bouton Partager d'Android listera l'application. « Tous les fichiers » ouvre un réglage Android à la première ouverture. L'obfuscation compile une version optimisée (compilation un peu plus longue) : décoche cette case si une compilation échoue à cause d'elle.</small>
     </div>
 
     <div class="panel" id="ksPanel">
@@ -1623,11 +1624,11 @@ $('f').addEventListener('submit',async e=>{
     const iconB64=iconFile?await iconPng(iconFile):null;
     PH=phasesPour(PLAT);initProg();conInit();
     const id=Date.now().toString(36),dir='builds/'+id+'/';
-    const cfg={name:$('name').value.trim(),pkg:$('pkg').value.trim().toLowerCase(),versionName:$('vname').value.trim(),versionCode:+$('vcode').value,orientation:$('orient').value,color:$('color').value,fullscreen:$('full').checked,icon:!!iconB64,type:mode(),permissions:permsChoisies(),share:$('share').checked,askStart:$('ask').checked,omnicode:$('omni').checked,fonction:$('fonc').checked};
+    const cfg={name:$('name').value.trim(),pkg:$('pkg').value.trim().toLowerCase(),versionName:$('vname').value.trim(),versionCode:+$('vcode').value,orientation:$('orient').value,color:$('color').value,fullscreen:$('full').checked,icon:!!iconB64,type:mode(),permissions:permsChoisies(),share:$('share').checked,askStart:$('ask').checked,omnicode:$('omni').checked,fonction:$('fonc').checked,obfuscate:$('obfus').checked};
     const descr=$('desc').value.trim().slice(0,4000);if(cfg.fonction&&descr)cfg.description=descr;
     if(cfg.fonction&&animStyle!=='original'){cfg.animStyle=animStyle;cfg.animCss=themeCss(animStyle)}
     if(PLAT!=='android'){const TT=typeDe(mode());Object.assign(cfg,{plat:PLAT,lang:TT.lang,version:cfg.versionName,bundleId:cfg.pkg,targets:platCibles()});
-      ['permissions','share','askStart','omnicode','fonction','orientation','fullscreen','icon'].forEach(k=>delete cfg[k])}
+      ['permissions','share','askStart','omnicode','fonction','obfuscate','orientation','fullscreen','icon'].forEach(k=>delete cfg[k])}
     if(lien){cfg.sourceUrl=url;cfg.sourceKind=sourceKind}else if(!zip)cfg.fromRelease=edition.tag;
     if(edition){cfg.replaces=edition.tag;if(!cfg.icon&&edition.cfg.icon){cfg.icon=true;cfg.iconFrom=edition.tag}}
     conHeader(cfg,zip,lien,url);
@@ -2902,7 +2903,7 @@ function modifier(x){
   $('vname').value=bumpVer(c.versionName||'1.0.0','patch');$('vcode').value=(+c.versionCode||1)+1;majVchips();
   $('orient').value=c.orientation||'auto';$('color').value=c.color||'#2a2f6b';$('full').checked=!!c.fullscreen;
   const set=new Set(c.permissions||[]);pcb().forEach(b=>b.checked=set.has(b.value));$('all').checked=pcb().every(b=>b.checked);
-  $('share').checked=c.share!==false;$('ask').checked=c.askStart!==false;$('omni').checked=c.omnicode!==false;$('fonc').checked=c.fonction!==false;foncSync();animStyle=THEMES.some(t=>t.id===c.animStyle)?c.animStyle:'original';
+  $('share').checked=c.share!==false;$('ask').checked=c.askStart!==false;$('omni').checked=c.omnicode!==false;$('fonc').checked=c.fonction!==false;$('obfus').checked=c.obfuscate!==false;foncSync();animStyle=THEMES.some(t=>t.id===c.animStyle)?c.animStyle:'original';
   if(c.sourceUrl){choisir('src','link');$('url').value=c.sourceUrl;majSource()}else choisir('src','zip');
   $('zip').value='';$('icon').value='';autoLogo=null;iconeAff();
   $('desc').value=c.description||'';fnInfo(null);
