@@ -425,6 +425,36 @@ body.lb #toast{bottom:calc(env(safe-area-inset-bottom,0px) + 172px)}
 .tokbtn{display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:12px;background:transparent;color:var(--mut);cursor:pointer}
 .tokbtn:active{background:var(--chip);color:var(--ink)}
 .tokbtn svg{width:20px;height:20px}
+
+/* ---------- Onglet Actions (GitHub) ---------- */
+.actf{display:flex;gap:8px;overflow-x:auto;margin:0 0 14px;padding-bottom:2px;scrollbar-width:none}
+.actf::-webkit-scrollbar{display:none}
+.actchip{flex:none;border:0;border-radius:99px;padding:8px 14px;background:var(--chip);color:var(--ink);font:500 12.5px Poppins,sans-serif;cursor:pointer;white-space:nowrap}
+.actchip.on{background:var(--tint);color:var(--org);font-weight:600}
+.rrow .ico.act-ok{background:var(--ok)}.rrow .ico.act-ko{background:var(--err)}
+.rrow .ico.act-run{background:#E0A000}.rrow .ico.act-na{background:#8A8F98}
+.rrow .ico[class*="act-"]{font-style:normal;font-size:22px}
+.actpill{font:700 11px Poppins,sans-serif;padding:5px 11px;border-radius:99px;color:#fff}
+.actpill.ok{background:var(--ok)}.actpill.ko{background:var(--err)}.actpill.run{background:#E0A000}.actpill.na{background:#8A8F98}
+.actbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.actbtns a.mini2{text-decoration:none;display:inline-block}
+.actjh{display:flex;align-items:center;gap:10px}
+.actjh b{flex:1;min-width:0;font:600 15px Poppins,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.actjh small{color:var(--mut);font-size:12px;flex:none}
+.actdot{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 12px Poppins,sans-serif}
+.actdot.ok{background:var(--ok)}.actdot.ko{background:var(--err)}.actdot.run{background:#E0A000}.actdot.na{background:#8A8F98}
+.actsteps{list-style:none;margin:12px 0 0;padding:0}
+.actsteps li{display:flex;gap:8px;align-items:baseline;padding:5px 0;font-size:13px;color:var(--lab);border-top:1px solid var(--line)}
+.actsteps li i{font-style:normal;flex:none;width:14px;text-align:center;font-weight:700}
+.actsteps li span{flex:1;min-width:0;overflow-wrap:anywhere}
+.actsteps li small{flex:none;color:var(--mut);font-size:11.5px}
+.actsteps li.ok i{color:var(--ok)}.actsteps li.ko i,.actsteps li.ko span{color:var(--err);font-weight:600}.actsteps li.run i{color:#E0A000}.actsteps li.na i{color:#8A8F98}
+.actlog{margin-top:12px;border-radius:14px;background:#10141B;overflow:hidden}
+.actlb{display:flex;gap:8px;flex-wrap:wrap;padding:10px;background:#1a212c}
+.actlb .mini2{padding:7px 12px;font-size:12px}.actlb .mini2.on{background:var(--tint);color:var(--org)}
+.actlog pre{margin:0;padding:12px;max-height:380px;overflow:auto;color:#d7dde6;font:11.5px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.actlog pre .k-er{color:#ff8a85}.actlog pre .k-wa{color:#f2c46d}.actlog pre .k-tk{color:#8ec7f0}.actlog pre .k-ok{color:#6fe39a}
+.actlog .vide{color:#9aa5b4;padding:18px 12px}
 </style>
 </head>
 <body>
@@ -593,6 +623,14 @@ body.lb #toast{bottom:calc(env(safe-area-inset-bottom,0px) + 172px)}
   <div class="apps-head"><h2>Mes applications</h2><button type="button" class="mini2" id="refApps">Actualiser</button></div>
   <div class="app-plats" id="appPlats" role="tablist" aria-label="Plateforme"></div>
   <div id="appList"></div>
+</section>
+
+<!-- ======== Actions GitHub ======== -->
+<section id="tAct" style="display:none">
+  <div class="apps-head"><h2>Actions</h2><button type="button" class="mini2" id="actRef">Actualiser</button></div>
+  <div class="actf" id="actFilt"></div>
+  <div id="actList"></div>
+  <div id="actDet" style="display:none"></div>
 </section>
 
 <!-- ======== Dépôts GitHub ======== -->
@@ -829,6 +867,7 @@ body.lb #toast{bottom:calc(env(safe-area-inset-bottom,0px) + 172px)}
   <button type="button" data-t="create" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Accueil</button>
   <button type="button" data-t="apps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>Mes applis</button>
   <button type="button" data-t="git"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-12 6"/></svg>Dépôts</button>
+  <button type="button" data-t="act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg>Actions</button>
   <button type="button" data-t="edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 15l5-5 1.5 1.5-5 5H9z"/></svg>Éditeur</button>
   <button type="button" data-t="vercel"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4l9 16H3z"/></svg>Vercel</button>
   <button type="button" data-t="fire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.8"/><path d="M5 5.5v13c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-13M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg>Firebase</button>
@@ -2185,11 +2224,13 @@ $('vfDeploy').onclick=async()=>{
 };
 
 /* ---------- Onglets, toast ---------- */
-const TABS={create:'tCreate',apps:'tApps',git:'tGit',edit:'tEdit',vercel:'tVer',fire:'tFire',set:'tSet'};
+const TABS={create:'tCreate',apps:'tApps',act:'tAct',git:'tGit',edit:'tEdit',vercel:'tVer',fire:'tFire',set:'tSet'};
 function goTab(n){
   curTab=n;
   for(const k in TABS)$(TABS[k]).style.display=k===n?'block':'none';
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===n));
+  if(n!=='act')actStop();
+  if(n==='act')actOpen();
   if(n==='apps')chargerApps();
   if(n==='git')gOpen();
   if(n==='edit')eOpen();
@@ -2199,12 +2240,218 @@ function goTab(n){
   if(nav)nav.scrollLeft=on.offsetLeft-(nav.clientWidth-on.offsetWidth)/2;
   scrollTo(0,0);
 }
+/* =====================================================================
+   Onglet Actions : reprend les exécutions GitHub Actions du dépôt
+   ===================================================================== */
+const ACT={runs:[],filt:'all',per:30,total:0,cur:null,run:null,jobs:[],open:{},logs:{},onlyErr:{},timer:0,seq:0};
+function actEl(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function actCx(){repo=$('repo').value.trim();token=$('token').value.trim();return !!(repo&&token)}
+async function actApi(p,method){return fetch('https://api.github.com/repos/'+repo+p,{method:method||'GET',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28'}})}
+function actErr(st){
+  return st===401?'GitHub refuse le jeton (invalide ou expiré). Corrige-le dans Réglages.'
+    :st===403?'Accès refusé : le jeton doit avoir le droit « Actions : lecture » (ou la limite de requêtes GitHub est atteinte).'
+    :st===404?'Dépôt introuvable, ou jeton sans accès à « '+repo+' ».':'GitHub ('+st+')'}
+/* [classe, symbole, libellé] d'une exécution, d'un job ou d'une étape */
+function actEtat(x){
+  const s=x.status,c=x.conclusion;
+  if(s&&s!=='completed')return s==='in_progress'?['run','…','En cours']:['run','…','En attente'];
+  switch(c){
+    case 'success':return['ok','✓','Réussi'];
+    case 'failure':return['ko','✕','Échec'];
+    case 'timed_out':return['ko','✕','Délai dépassé'];
+    case 'startup_failure':return['ko','✕','Échec au démarrage'];
+    case 'cancelled':return['na','–','Annulé'];
+    case 'skipped':return['na','–','Ignoré'];
+    case 'action_required':return['run','!','Action requise'];
+    default:return['na','–',c||'—'];
+  }
+}
+function actAgo(d){
+  if(!d)return '';const s=Math.max(0,(Date.now()-new Date(d).getTime())/1000);
+  if(s<60)return 'à l\u2019instant';if(s<3600)return 'il y a '+Math.floor(s/60)+' min';
+  if(s<86400)return 'il y a '+Math.floor(s/3600)+' h';if(s<604800)return 'il y a '+Math.floor(s/86400)+' j';
+  return new Date(d).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'2-digit'});
+}
+function actDur(a,b){
+  if(!a)return '';const s=Math.max(0,Math.round(((b?new Date(b).getTime():Date.now())-new Date(a).getTime())/1000));
+  return s<60?s+' s':Math.floor(s/60)+' min '+String(s%60).padStart(2,'0')+' s';
+}
+function actStop(){clearTimeout(ACT.timer)}
+function actPoll(){
+  clearTimeout(ACT.timer);
+  if(curTab!=='act')return;
+  const busy=ACT.cur?(ACT.run&&ACT.run.status!=='completed'):ACT.runs.some(r=>r.status!=='completed');
+  if(!busy)return;
+  ACT.timer=setTimeout(()=>{
+    if(curTab!=='act')return;
+    if(document.hidden){actPoll();return}
+    ACT.cur?actDetLoad(true):actLoad(true);
+  },8000);
+}
+function actView(det){
+  $('actList').style.display=det?'none':'';$('actFilt').style.display=det?'none':'';$('actDet').style.display=det?'':'none';
+}
+function actOpen(){
+  if(ACT.cur){actView(true);actDetLoad(!!ACT.run)}
+  else{actView(false);actLoad(!!ACT.runs.length)}
+}
+async function actLoad(silent){
+  const box=$('actList');actView(false);
+  if(!actCx()){$('actFilt').innerHTML='';box.innerHTML='';box.append(actEl('p','vide','Ajoute ton dépôt et ton jeton dans Réglages.'));return}
+  if(!silent){box.innerHTML='';box.append(actEl('p','vide','Chargement…'))}
+  const my=++ACT.seq;
+  try{
+    const r=await actApi('/actions/runs?per_page='+ACT.per);
+    if(!r.ok)throw new Error(actErr(r.status));
+    const j=await r.json();if(my!==ACT.seq||ACT.cur)return;
+    ACT.runs=j.workflow_runs||[];ACT.total=j.total_count||ACT.runs.length;actDraw();
+  }catch(e){
+    if(!silent||!ACT.runs.length){$('actFilt').innerHTML='';box.innerHTML='';const p=actEl('p','vide',e instanceof TypeError?'Pas de connexion à GitHub.':e.message);p.style.color='var(--err)';box.append(p)}
+  }finally{actPoll()}
+}
+function actDraw(){
+  const f=$('actFilt');f.innerHTML='';
+  const cnt={all:ACT.runs.length,run:0,ko:0,ok:0};
+  ACT.runs.forEach(r=>{const k=actEtat(r)[0];if(cnt[k]!=null)cnt[k]++});
+  [['all','Tous'],['run','En cours'],['ko','Échecs'],['ok','Réussis']].forEach(([k,t])=>{
+    const b=actEl('button','actchip'+(ACT.filt===k?' on':''),t+' · '+cnt[k]);b.type='button';
+    b.onclick=()=>{ACT.filt=k;actDraw()};f.append(b);
+  });
+  const box=$('actList');box.innerHTML='';
+  const l=ACT.runs.filter(r=>ACT.filt==='all'||actEtat(r)[0]===ACT.filt);
+  if(!l.length){box.append(actEl('p','vide',ACT.runs.length?'Aucune exécution dans ce filtre.':'Aucune exécution GitHub Actions pour le moment.'))}
+  l.forEach(r=>{
+    const st=actEtat(r),b=actEl('button','rrow');b.type='button';
+    const inf=actEl('div','inf');
+    inf.append(actEl('b',null,r.display_title||r.name||('Exécution #'+r.run_number)),
+      actEl('small',null,[r.name,'#'+r.run_number,r.head_branch,actAgo(r.run_started_at||r.created_at),st[2]].filter(Boolean).join(' · ')));
+    b.append(actEl('div','ico act-'+st[0],st[1]),inf);
+    if(typeof SVG_GO==='string')b.insertAdjacentHTML('beforeend',SVG_GO);
+    b.onclick=()=>actShowDet(r.id);box.append(b);
+  });
+  if(ACT.total>ACT.runs.length&&ACT.per<100){
+    const m=actEl('button','btn ghost','Afficher plus');m.type='button';
+    m.onclick=()=>{ACT.per=Math.min(100,ACT.per+35);actLoad()};box.append(m);
+  }
+}
+function actShowDet(id){
+  ACT.cur={id};ACT.run=null;ACT.jobs=[];ACT.open={};ACT.logs={};ACT.onlyErr={};
+  actView(true);const box=$('actDet');box.innerHTML='';box.append(actEl('p','vide','Chargement…'));scrollTo(0,0);
+  actDetLoad();
+}
+function actBack(){
+  ACT.cur=null;ACT.run=null;ACT.open={};ACT.logs={};actView(false);
+  if(ACT.runs.length){actDraw();actPoll();actLoad(true)}else actLoad();
+  scrollTo(0,0);
+}
+async function actDetLoad(silent){
+  if(!ACT.cur)return;
+  const box=$('actDet');
+  if(!actCx()){box.innerHTML='';box.append(actEl('p','vide','Ajoute ton dépôt et ton jeton dans Réglages.'));return}
+  const id=ACT.cur.id,my=++ACT.seq;
+  try{
+    const [rr,jr]=await Promise.all([actApi('/actions/runs/'+id),actApi('/actions/runs/'+id+'/jobs?per_page=100')]);
+    if(!rr.ok)throw new Error(actErr(rr.status));
+    const run=await rr.json(),jobs=jr.ok?((await jr.json()).jobs||[]):[];
+    if(my!==ACT.seq||!ACT.cur||ACT.cur.id!==id)return;
+    ACT.run=run;ACT.jobs=jobs;actDrawDet();
+    jobs.forEach(j=>{if(ACT.open[j.id]&&(!ACT.logs[j.id]||j.status!=='completed'))actLogLoad(j)});
+  }catch(e){
+    if(!silent||!ACT.run){
+      box.innerHTML='';const b=actEl('button','mini2','‹ Retour');b.type='button';b.onclick=actBack;
+      const p=actEl('p','vide',e instanceof TypeError?'Pas de connexion à GitHub.':e.message);p.style.color='var(--err)';box.append(b,p);
+    }
+  }finally{actPoll()}
+}
+async function actLogLoad(job){
+  try{ACT.logs[job.id]=cleanLog(await ghText('/actions/jobs/'+job.id+'/logs'))}
+  catch(e){
+    if(!Array.isArray(ACT.logs[job.id]))ACT.logs[job.id]={err:/40[34]/.test(e.message)?'Journal indisponible pour le moment : GitHub ne le fournit parfois qu\u2019à la fin du job, ou le jeton n\u2019a pas le droit « Actions : lecture ».':e.message}
+  }
+  if(ACT.cur&&ACT.open[job.id]&&ACT.run)actDrawDet();
+}
+async function actDo(btn,path,ok){
+  btn.disabled=true;
+  try{
+    const r=await actApi(path,'POST');
+    if(!r.ok){let m='';try{m=(await r.json()).message||''}catch(_){}
+      throw new Error(r.status===403||r.status===404?'Refusé par GitHub : le jeton doit avoir le droit « Actions : écriture ».':'GitHub ('+r.status+')'+(m?' : '+m:''))}
+    toast(ok);await sleep(1500);await actDetLoad(true);
+  }catch(e){toast(e.message||String(e))}
+  finally{btn.disabled=false}
+}
+function actLogBox(job){
+  const d=ACT.logs[job.id],w=actEl('div','actlog');
+  if(!d){w.append(actEl('p','vide','Chargement du journal…'));return w}
+  if(!Array.isArray(d)){w.append(actEl('p','vide',d.err));return w}
+  const bar=actEl('div','actlb');
+  const cp=actEl('button','mini2','Copier le journal');cp.type='button';cp.onclick=()=>doCopy(d.join('\n'),'Journal copié');
+  const er=actEl('button','mini2'+(ACT.onlyErr[job.id]?' on':''),'Erreurs seulement');er.type='button';
+  er.onclick=()=>{ACT.onlyErr[job.id]=!ACT.onlyErr[job.id];actDrawDet()};
+  bar.append(cp,er);w.append(bar);
+  let L=ACT.onlyErr[job.id]?d.filter(l=>clsFor(l)==='er'):d;
+  const cut=L.length>1500;if(cut)L=L.slice(-1500);
+  const pre=actEl('pre');
+  if(cut)pre.append('… (début du journal masqué : « Copier le journal » donne tout)\n');
+  if(!L.length)pre.append('Aucune ligne d\u2019erreur.');
+  L.forEach(l=>{pre.append(actEl('span','k-'+clsFor(l),l.length>1200?l.slice(0,1200)+' …':l),'\n')});
+  w.append(pre);requestAnimationFrame(()=>{pre.scrollTop=pre.scrollHeight});
+  return w;
+}
+function actDrawDet(){
+  const run=ACT.run,jobs=ACT.jobs,box=$('actDet');if(!run)return;
+  const keep=window.scrollY;box.innerHTML='';
+  const st=actEtat(run);
+  const back=actEl('button','mini2','‹ Retour');back.type='button';back.onclick=actBack;
+  const head=actEl('div','apps-head');head.append(back,actEl('span','actpill '+st[0],st[2]));box.append(head);
+  const pn=actEl('div','panel');
+  pn.append(actEl('h2',null,run.display_title||run.name||('Exécution #'+run.run_number)));
+  pn.append(actEl('p','cstat',[run.name,'#'+run.run_number,run.event,run.head_branch].filter(Boolean).join(' · ')));
+  const t0=run.run_started_at||run.created_at;
+  pn.append(actEl('p','cstat',['Commit '+String(run.head_sha||'').slice(0,7),'lancé '+actAgo(t0),run.status==='completed'?'durée '+actDur(t0,run.updated_at):'en cours depuis '+actDur(t0)].join(' · ')));
+  const bt=actEl('div','actbtns');
+  if(run.html_url){const a=actEl('a','mini2','Ouvrir sur GitHub');a.href=run.html_url;a.target='_blank';a.rel='noopener';bt.append(a)}
+  if(run.status==='completed'){
+    const rr=actEl('button','mini2','Relancer');rr.type='button';rr.onclick=()=>actDo(rr,'/actions/runs/'+run.id+'/rerun','Relance demandée');bt.append(rr);
+    if(st[0]==='ko'){const rf=actEl('button','mini2','Relancer les jobs échoués');rf.type='button';rf.onclick=()=>actDo(rf,'/actions/runs/'+run.id+'/rerun-failed-jobs','Relance demandée');bt.append(rf)}
+  }else{
+    const cn=actEl('button','mini2','Annuler');cn.type='button';cn.onclick=()=>actDo(cn,'/actions/runs/'+run.id+'/cancel','Annulation demandée');bt.append(cn);
+  }
+  pn.append(bt);box.append(pn);
+  if(!jobs.length)box.append(actEl('p','vide','Aucun job pour le moment.'));
+  jobs.forEach(j=>{
+    const js=actEtat(j),jp=actEl('div','panel'),jh=actEl('div','actjh');
+    jh.append(actEl('span','actdot '+js[0],js[1]),actEl('b',null,j.name),actEl('small',null,actDur(j.started_at,j.completed_at)));jp.append(jh);
+    const ul=actEl('ul','actsteps');
+    (j.steps||[]).forEach(s=>{
+      const ss=actEtat(s),li=actEl('li',ss[0]);
+      li.append(actEl('i',null,ss[1]),actEl('span',null,s.name),actEl('small',null,s.started_at?actDur(s.started_at,s.completed_at):''));ul.append(li);
+    });
+    if(ul.childElementCount)jp.append(ul);
+    const lg=actEl('button','mini2',ACT.open[j.id]?'Masquer le journal':'Voir le journal');lg.type='button';lg.style.marginTop='12px';
+    lg.onclick=()=>{
+      if(ACT.open[j.id]){delete ACT.open[j.id];actDrawDet();return}
+      ACT.open[j.id]=1;actDrawDet();if(!ACT.logs[j.id])actLogLoad(j);
+    };
+    jp.append(lg);
+    if(ACT.open[j.id])jp.append(actLogBox(j));
+    box.append(jp);
+  });
+  window.scrollTo(0,keep);
+}
+$('actRef').onclick=()=>{ACT.cur?actDetLoad():actLoad()};
+
+/* Une compilation est-elle réellement en cours ? (le suivi est effacé à la fin, réussie ou échouée) */
+function buildActif(){try{return !!localStorage.getItem('apk-pending')}catch(_){return false}}
 function showCreateHome(){
+  /* Quitter l'écran de progression après un échec ou une réussite doit rendre le bouton « Générer » utilisable */
+  if(!buildActif()){$('failBox').style.display='none';clearInterval(CON.tick);cancelAnimationFrame(raf);$('go').disabled=false}
   $('createHome').style.display='block';fv.style.display='none';pv.style.display='none';
   scrollTo(0,0);
 }
 function showForm(p){
-  $('createHome').style.display='none';setPlat(p);fv.style.display='block';
+  $('createHome').style.display='none';setPlat(p);fv.style.display='block';pv.style.display='none';
+  $('go').disabled=buildActif();
   scrollTo(0,0);
 }
 const showAndroidCreate=()=>showForm('android');
@@ -2322,7 +2569,7 @@ $('platformAndroid').onclick=()=>showForm('android');
 $('backHome').onclick=showCreateHome;
 $('platformSoftware').onclick=()=>showForm('pc');
 $('platformApple').onclick=()=>showForm('apple');
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{goTab(b.dataset.t);if(b.dataset.t==='create')showCreateHome()});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{if(b.dataset.t==='act'&&curTab==='act')ACT.cur=null;goTab(b.dataset.t);if(b.dataset.t==='create')showCreateHome()});
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
 function sauverCx(){try{if($('rem').checked){localStorage.setItem('apk-repo',$('repo').value.trim());localStorage.setItem('apk-token',$('token').value.trim());localStorage.setItem('apk-git-token',$('gtoken').value.trim())}else{localStorage.removeItem('apk-repo');localStorage.removeItem('apk-token');localStorage.removeItem('apk-git-token')}}catch(_){}}
 $('saveCx').onclick=()=>{sauverCx();cxState();toast('Connexion enregistrée')};

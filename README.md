@@ -45,3 +45,7 @@ Les scripts `desktop_build.sh` et `apple_build.sh` (dans `.github/scripts/`) con
 ### Interface Logiciel / Apple
 
 Les espaces **Logiciel** et **Apple** utilisent le même formulaire, la même zone ZIP, le même écran de progression et la même console de compilation que **Android**. Le langage du projet est détecté automatiquement à partir du contenu du ZIP (liste « Langage » modifiable à la main), puis il suffit de choisir les plateformes cibles. Détection : `Cargo.toml` (Rust), `go.mod` (Go), `pubspec.yaml` (Flutter), `*.csproj` (C#), `CMakeLists.txt` (C++ ou Qt), `package.json` (Electron, React Native, Capacitor), `*.xcodeproj` (Swift / Objective-C), `project.godot`, `main.lua`, `main.py`, etc.
+
+## Onglet Actions
+
+L'onglet **Actions** de l'application reprend les exécutions GitHub Actions du dépôt configuré dans Réglages : liste filtrable (en cours, échecs, réussis), détail d'une exécution avec ses jobs et ses étapes, journal de chaque job (copiable, avec filtre « erreurs seulement »), et boutons **Relancer**, **Relancer les jobs échoués** et **Annuler**. La liste se met à jour toute seule tant qu'une exécution est en cours. Le jeton doit avoir le droit « Actions : lecture » (et « Actions : écriture » pour relancer ou annuler).
