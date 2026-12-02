@@ -1,0 +1,49 @@
+== Journal de compilation (mx6kfbay) ==
+Source prête : /home/runner/work/G-n-rateur/G-n-rateur/builds/mx6kfbay/app.zip | icône : True
+Module Gradle : /home/runner/work/G-n-rateur/G-n-rateur/work/src/SmartKeyboardApp/app/build.gradle.kts | applicationId = com.doubigue.appclavier | version = 1.0.3 (4)
+Manifeste : /home/runner/work/G-n-rateur/G-n-rateur/work/src/SmartKeyboardApp/app/src/main/AndroidManifest.xml
+MODULE=/home/runner/work/G-n-rateur/G-n-rateur/work/src/SmartKeyboardApp/app
+Icône pleine taille générée (fond adaptatif #2563EC)
+Onglet Fonction : désactivé (Description.md, Captures et Animation ne sont pas inclus)
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors
+> Task :app:generateDebugResValues
+> Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+
+> Task :app:mergeDebugResources
+/home/runner/work/G-n-rateur/G-n-rateur/work/src/SmartKeyboardApp/app/src/main/res/values/strings.xml:54:4: Failed to flatten XML for resource 'setting_key_hints' with error: Invalid unicode escape sequence in string
+"{str}"
+/home/runner/work/G-n-rateur/G-n-rateur/work/src/SmartKeyboardApp/app/src/main/res/values/strings.xml:54:4: string/setting_key_hints does not contain a valid string resource.
+/home/runner/work/G-n-rateur/G-n-rateur/work/src/SmartKeyboardApp/app/src/main/res/values/strings.xml:50:4: Failed to flatten XML for resource 'setting_key_popup' with error: Invalid unicode escape sequence in string
+"{str}"
+/home/runner/work/G-n-rateur/G-n-rateur/work/src/SmartKeyboardApp/app/src/main/res/values/strings.xml:50:4: string/setting_key_popup does not contain a valid string resource.
+
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:mergeDebugResources FAILED
+> Task :app:parseDebugLocalResources
+> Task :app:processDebugMainManifest
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1796242623962.json
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:mergeDebugResources'.
+> A failure occurred while executing com.android.build.gradle.internal.res.ResourceCompilerRunnable
+   > Resource compilation failed (Failed to compile values resource file /home/runner/work/G-n-rateur/G-n-rateur/work/src/SmartKeyboardApp/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values/values.xml. Cause: java.lang.IllegalStateException: Can not extract resource from com.android.aaptcompiler.ParsedResource@4f122162.,Can not extract resource from com.android.aaptcompiler.ParsedResource@7a5ee568.). Check logs for more details.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 19s
+11 actionable tasks: 11 executed
