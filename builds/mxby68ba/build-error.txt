@@ -1,0 +1,78 @@
+== Journal de compilation (mxby68ba) ==
+Source prête : /home/runner/work/G-n-rateur/G-n-rateur/builds/mxby68ba/app.zip | icône : True
+Module Gradle : /home/runner/work/G-n-rateur/G-n-rateur/work/src/app/build.gradle.kts | applicationId = com.doubigue.zip2py | version = 1.0.1 (2)
+Manifeste : /home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/AndroidManifest.xml
+MODULE=/home/runner/work/G-n-rateur/G-n-rateur/work/src/app
+Icône pleine taille générée (fond adaptatif #643FE8)
+Onglet Fonction : désactivé (Description.md, Captures et Animation ne sont pas inclus)
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :app
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/build.gradle.kts:96:32: Unresolved reference: net
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/build.gradle.kts:98:21: Unresolved reference: connectTimeout
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/build.gradle.kts:99:21: Unresolved reference: readTimeout
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/build.gradle.kts:100:42: Cannot infer a type for this parameter. Please specify it explicitly.
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1796568031739.json
+
+FAILURE: Build completed with 2 failures.
+
+1: Task failed with an exception.
+-----------
+* Where:
+Build file '/home/runner/work/G-n-rateur/G-n-rateur/work/src/app/build.gradle.kts' line: 96
+
+* What went wrong:
+Script compilation errors:
+
+  Line 096:                 val url = java.net.URL("https://cdn.jsdelivr.net/pyodide/v$pyodideVersion/full/$fileName")
+                                           ^ Unresolved reference: net
+
+  Line 098:                     connectTimeout = 30_000
+                                ^ Unresolved reference: connectTimeout
+
+  Line 099:                     readTimeout = 120_000
+                                ^ Unresolved reference: readTimeout
+
+  Line 100:                 }.getInputStream().use { input -> target.outputStream().use { output -> input.copyTo(output) } }
+                                                     ^ Cannot infer a type for this parameter. Please specify it explicitly.
+
+4 errors
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+2: Task failed with an exception.
+-----------
+* Where:
+Build file '/home/runner/work/G-n-rateur/G-n-rateur/work/src/app/build.gradle.kts' line: 96
+
+* What went wrong:
+Script compilation errors:
+
+  Line 096:                 val url = java.net.URL("https://cdn.jsdelivr.net/pyodide/v$pyodideVersion/full/$fileName")
+                                           ^ Unresolved reference: net
+
+  Line 098:                     connectTimeout = 30_000
+                                ^ Unresolved reference: connectTimeout
+
+  Line 099:                     readTimeout = 120_000
+                                ^ Unresolved reference: readTimeout
+
+  Line 100:                 }.getInputStream().use { input -> target.outputStream().use { output -> input.copyTo(output) } }
+                                                     ^ Cannot infer a type for this parameter. Please specify it explicitly.
+
+4 errors
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+BUILD FAILED in 16s
