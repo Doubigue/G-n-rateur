@@ -1,0 +1,42 @@
+== Journal de compilation (mxbyb3i5) ==
+Source prête : /home/runner/work/G-n-rateur/G-n-rateur/builds/mxbyb3i5/app.zip | icône : True
+Module Gradle : /home/runner/work/G-n-rateur/G-n-rateur/work/src/app/build.gradle.kts | applicationId = com.doubigue.zip2py | version = 1.0.1 (2)
+Manifeste : /home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/AndroidManifest.xml
+MODULE=/home/runner/work/G-n-rateur/G-n-rateur/work/src/app
+Icône pleine taille générée (fond adaptatif #643FE8)
+Onglet Fonction : désactivé (Description.md, Captures et Animation ne sont pas inclus)
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preparePyodideOffline
+> Task :app:preBuild
+> Task :app:preDebugBuild
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors
+> Task :app:dataBindingMergeDependencyArtifactsDebug
+> Task :app:generateDebugResValues
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+
+> Task :app:mergeDebugResources FAILED
+/home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/res/values/strings.xml:46:4: Failed to flatten XML for resource 'python_not_ready' with error: Invalid unicode escape sequence in string
+"{str}"
+/home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/res/values/strings.xml:46:4: string/python_not_ready does not contain a valid string resource.
+
+> Task :app:parseDebugLocalResources
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1796568259772.json
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:mergeDebugResources'.
+> A failure occurred while executing com.android.build.gradle.internal.res.ResourceCompilerRunnable
+   > Resource compilation failed (Failed to compile values resource file /home/runner/work/G-n-rateur/G-n-rateur/work/src/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values/values.xml. Cause: java.lang.IllegalStateException: Can not extract resource from com.android.aaptcompiler.ParsedResource@fc67fc7.). Check logs for more details.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 18s
+8 actionable tasks: 8 executed
