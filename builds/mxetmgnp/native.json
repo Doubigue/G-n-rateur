@@ -1,1 +1,0 @@
-{"name":"BT Mouse","pkg":"com.dlstudio.btmouse","versionName":"2.0","versionCode":2,"color":"#2563EB","orientation":"auto","fullscreen":false,"icon":true,"type":"native","permissions":["storage","media","allfiles","camera","micro","location","notifications","contacts","calendar","bluetooth","phone"],"share":true,"askStart":true,"omnicode":false,"fonction":false,"obfuscate":true}
