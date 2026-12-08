@@ -1,0 +1,81 @@
+== Journal de compilation (mxf8qdt1) ==
+Source prête : /home/runner/work/G-n-rateur/G-n-rateur/builds/mxf8qdt1/app.zip | icône : True
+Module Gradle : /home/runner/work/G-n-rateur/G-n-rateur/work/src/app/build.gradle.kts | applicationId = com.doubigue.apkstudiouser | version = 1.0.3 (4)
+Manifeste : /home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/AndroidManifest.xml
+MODULE=/home/runner/work/G-n-rateur/G-n-rateur/work/src/app
+Icône pleine taille générée (fond adaptatif #0D1627)
+Onglet Fonction : désactivé (Description.md, Captures et Animation ne sont pas inclus)
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1796767189939.json
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+A problem occurred configuring root project 'AppStudio-User-Android'.
+> Could not resolve all artifacts for configuration ':classpath'.
+   > Could not download kotlin-gradle-plugin-model-2.0.20.jar (org.jetbrains.kotlin:kotlin-gradle-plugin-model:2.0.20)
+      > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-model/2.0.20/kotlin-gradle-plugin-model-2.0.20.jar'.
+         > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-model/2.0.20/kotlin-gradle-plugin-model-2.0.20.jar'. Received status code 429 from server: Too Many Requests
+   > Could not download kotlin-gradle-plugin-api-2.0.20.jar (org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.0.20)
+      > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.0.20/kotlin-gradle-plugin-api-2.0.20.jar'.
+         > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.0.20/kotlin-gradle-plugin-api-2.0.20.jar'. Received status code 429 from server: Too Many Requests
+   > Could not download kotlin-gradle-plugin-api-2.0.20-gradle85.jar (org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.0.20)
+      > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.0.20/kotlin-gradle-plugin-api-2.0.20-gradle85.jar'.
+         > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.0.20/kotlin-gradle-plugin-api-2.0.20-gradle85.jar'. Received status code 429 from server: Too Many Requests
+   > Could not download compose-compiler-gradle-plugin-2.0.20-gradle85.jar (org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.0.20)
+      > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/compose-compiler-gradle-plugin/2.0.20/compose-compiler-gradle-plugin-2.0.20-gradle85.jar'.
+         > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/compose-compiler-gradle-plugin/2.0.20/compose-compiler-gradle-plugin-2.0.20-gradle85.jar'. Received status code 429 from server: Too Many Requests
+   > Could not download kotlin-gradle-plugin-2.0.20-gradle85.jar (org.jetbrains.kotlin:kotlin-gradle-plugin:2.0.20)
+      > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.0.20/kotlin-gradle-plugin-2.0.20-gradle85.jar'.
+         > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.0.20/kotlin-gradle-plugin-2.0.20-gradle85.jar'. Received status code 429 from server: Too Many Requests
+   > Could not download kotlin-build-statistics-2.0.20.jar (org.jetbrains.kotlin:kotlin-build-statistics:2.0.20)
+      > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-build-statistics/2.0.20/kotlin-build-statistics-2.0.20.jar'.
+         > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-build-statistics/2.0.20/kotlin-build-statistics-2.0.20.jar'. Received status code 429 from server: Too Many Requests
+   > Could not download kotlin-gradle-plugin-idea-proto-2.0.20.jar (org.jetbrains.kotlin:kotlin-gradle-plugin-idea-proto:2.0.20)
+      > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea-proto/2.0.20/kotlin-gradle-plugin-idea-proto-2.0.20.jar'.
+         > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea-proto/2.0.20/kotlin-gradle-plugin-idea-proto-2.0.20.jar'. Received status code 429 from server: Too Many Requests
+   > Could not download kotlin-gradle-plugin-idea-2.0.20.jar (org.jetbrains.kotlin:kotlin-gradle-plugin-idea:2.0.20)
+      > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea/2.0.20/kotlin-gradle-plugin-idea-2.0.20.jar'.
+         > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea/2.0.20/kotlin-gradle-plugin-idea-2.0.20.jar'. Received status code 429 from server: Too Many Requests
+   > Could not download kotlin-klib-commonizer-api-2.0.20.jar (org.jetbrains.kotlin:kotlin-klib-commonizer-api:2.0.20)
+      > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-klib-commonizer-api/2.0.20/kotlin-klib-commonizer-api-2.0.20.jar'.
+         > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-klib-commonizer-api/2.0.20/kotlin-klib-commonizer-api-2.0.20.jar'. Received status code 429 from server: Too Many Requests
+   > Could not download kotlin-build-tools-api-2.0.20.jar (org.jetbrains.kotlin:kotlin-build-tools-api:2.0.20)
+      > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-build-tools-api/2.0.20/kotlin-build-tools-api-2.0.20.jar'.
+         > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-build-tools-api/2.0.20/kotlin-build-tools-api-2.0.20.jar'. Received status code 429 from server: Too Many Requests
+   > Could not download kotlin-compiler-runner-2.0.20.jar (org.jetbrains.kotlin:kotlin-compiler-runner:2.0.20)
+      > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-compiler-runner/2.0.20/kotlin-compiler-runner-2.0.20.jar'.
+         > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-compiler-runner/2.0.20/kotlin-compiler-runner-2.0.20.jar'. Received status code 429 from server: Too Many Requests
+   > Could not download kotlin-native-utils-2.0.20.jar (org.jetbrains.kotlin:kotlin-native-utils:2.0.20)
+      > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-native-utils/2.0.20/kotlin-native-utils-2.0.20.jar'.
+         > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-native-utils/2.0.20/kotlin-native-utils-2.0.20.jar'. Received status code 429 from server: Too Many Requests
+   > Could not download kotlin-util-klib-2.0.20.jar (org.jetbrains.kotlin:kotlin-util-klib:2.0.20)
+      > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-util-klib/2.0.20/kotlin-util-klib-2.0.20.jar'.
+         > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-util-klib/2.0.20/kotlin-util-klib-2.0.20.jar'. Received status code 429 from server: Too Many Requests
+   > Could not download kotlin-compiler-embeddable-2.0.20.jar (org.jetbrains.kotlin:kotlin-compiler-embeddable:2.0.20)
+      > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-compiler-embeddable/2.0.20/kotlin-compiler-embeddable-2.0.20.jar'.
+         > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-compiler-embeddable/2.0.20/kotlin-compiler-embeddable-2.0.20.jar'. Received status code 429 from server: Too Many Requests
+   > Could not download kotlin-gradle-plugin-annotations-2.0.20.jar (org.jetbrains.kotlin:kotlin-gradle-plugin-annotations:2.0.20)
+      > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-annotations/2.0.20/kotlin-gradle-plugin-annotations-2.0.20.jar'.
+         > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-annotations/2.0.20/kotlin-gradle-plugin-annotations-2.0.20.jar'. Received status code 429 from server: Too Many Requests
+   > Could not download kotlin-tooling-core-2.0.20.jar (org.jetbrains.kotlin:kotlin-tooling-core:2.0.20)
+      > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-tooling-core/2.0.20/kotlin-tooling-core-2.0.20.jar'.
+         > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-tooling-core/2.0.20/kotlin-tooling-core-2.0.20.jar'. Received status code 429 from server: Too Many Requests
+   > Could not download kotlin-daemon-client-2.0.20.jar (org.jetbrains.kotlin:kotlin-daemon-client:2.0.20)
+      > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-daemon-client/2.0.20/kotlin-daemon-client-2.0.20.jar'.
+         > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-daemon-client/2.0.20/kotlin-daemon-client-2.0.20.jar'. Received status code 429 from server: Too Many Requests
+   > Could not download kotlin-util-io-2.0.20.jar (org.jetbrains.kotlin:kotlin-util-io:2.0.20)
+      > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-util-io/2.0.20/kotlin-util-io-2.0.20.jar'.
+         > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-util-io/2.0.20/kotlin-util-io-2.0.20.jar'. Received status code 429 from server: Too Many Requests
+   > Could not download kotlin-daemon-embeddable-2.0.20.jar (org.jetbrains.kotlin:kotlin-daemon-embeddable:2.0.20)
+      > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-daemon-embeddable/2.0.20/kotlin-daemon-embeddable-2.0.20.jar'.
+         > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-daemon-embeddable/2.0.20/kotlin-daemon-embeddable-2.0.20.jar'. Received status code 429 from server: Too Many Requests
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 31s
