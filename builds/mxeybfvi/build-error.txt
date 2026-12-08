@@ -1,0 +1,134 @@
+== Journal de compilation (mxeybfvi) ==
+Source prête : /home/runner/work/G-n-rateur/G-n-rateur/builds/mxeybfvi/app.zip | icône : True
+Module Gradle : /home/runner/work/G-n-rateur/G-n-rateur/work/src/app/build.gradle.kts | applicationId = com.doubigue.apkstudiouser | version = 1.0.0 (1)
+Manifeste : /home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/AndroidManifest.xml
+MODULE=/home/runner/work/G-n-rateur/G-n-rateur/work/src/app
+Icône pleine taille générée (fond adaptatif #0D1627)
+Onglet Fonction : désactivé (Description.md, Captures et Animation ne sont pas inclus)
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:generateDebugBuildConfig
+> Task :app:generateDebugResValues
+> Task :app:processDebugGoogleServices
+> Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:mergeDebugResources
+> Task :app:parseDebugLocalResources
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
+> Task :app:javaPreCompileDebug
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:desugarDebugFileDependencies
+> Task :app:processDebugResources
+> Task :app:checkDebugDuplicateClasses
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeLibDexDebug
+> Task :app:mergeDebugNativeLibs
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so.
+
+> Task :app:compileDebugKotlin
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:81:16 Return type mismatch: expected 'kotlin.String', actual 'kotlin.Any'.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:163:19 Unresolved reference 'import'.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:163:32 Unresolved reference 'from'.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:163:37 Syntax error: Expecting '->'.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:163:44 Syntax error: Expecting an expression.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:164:19 Unresolved reference 'import'.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:164:28 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:164:34 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:164:40 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:164:50 Syntax error: Expecting '->' or ','.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:164:58 Too many characters in a character literal.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:164:72 Syntax error: Expecting '->'.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:165:19 Unresolved reference 'export'.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:165:34 Unresolved reference 'function'.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:165:61 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:165:62 Syntax error: Expecting an expression.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:166:21 'return' is prohibited here.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:166:29 Syntax error: Expecting an expression.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:167:23 Syntax error: Expecting an element.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:167:24 Unresolved reference 'View'.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:167:42 Syntax error: Expecting an element.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:167:43 Syntax error: Unexpected tokens (use ';' to separate expressions on the same line).
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:167:57 Unresolved reference 'styles'.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:167:68 Unresolved reference 'compareTo'.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:167:69 Syntax error: Expecting an element.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:168:25 Syntax error: Expecting an element.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:168:26 Unresolved reference 'Text'.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:168:36 Syntax error: Expecting an element.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:168:36 Syntax error: Call has no callee.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:168:38 Unresolved reference 'styles'.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:168:51 Unresolved reference '__TEXT__'.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:168:60 Syntax error: Expecting an element.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:168:61 Unresolved reference 'Text'.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:168:65 Syntax error: Expecting an element.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:169:23 Syntax error: Expecting an element.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:169:24 Syntax error: Unexpected tokens (use ';' to separate expressions on the same line).
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:170:21 Syntax error: Expecting an element.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:172:19 Unresolved reference 'const'.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:172:32 Syntax error: Expecting an element.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:172:44 Syntax error: Expecting an element.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:173:21 Unresolved reference 'box'.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:173:24 Syntax error: Unexpected tokens (use ';' to separate expressions on the same line).
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:174:33 Syntax error: Type expected.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:174:33 Syntax error: Incomplete code.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:174:52 Syntax error: Type expected.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:174:52 Syntax error: Incomplete code.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:174:63 Syntax error: Type expected.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:174:63 Syntax error: Incomplete code.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:175:40 Syntax error: Type expected.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:175:40 Syntax error: Incomplete code.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:176:42 Syntax error: Type expected.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:176:42 Syntax error: Incomplete code.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:176:62 Syntax error: Type expected.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:176:62 Syntax error: Incomplete code.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:177:37 Syntax error: Type expected.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:177:37 Syntax error: Incomplete code.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:177:48 Syntax error: Type expected.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:177:48 Syntax error: Incomplete code.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:177:53 Syntax error: Expecting '->' or ','.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:178:22 Syntax error: Unexpected tokens (use ';' to separate expressions on the same line).
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:179:25 Syntax error: Unexpected tokens (use ';' to separate expressions on the same line).
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:179:36 Syntax error: Type expected.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:179:36 Syntax error: Incomplete code.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:179:54 Syntax error: Type expected.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:179:54 Syntax error: Incomplete code.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:179:56 Syntax error: Expecting '->' or ','.
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/java/com/doubigue/apkstudiouser/domain/tracker/WorkflowGenerator.kt:180:21 Syntax error: Expecting '->'.
+
+> Task :app:compileDebugKotlin FAILED
+> Task :app:mergeExtDexDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1796749668355.json
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 46s
+30 actionable tasks: 30 executed
