@@ -1,0 +1,1 @@
+{"name":"AppStudio Admin","pkg":"com.doubigue.apkstudioadmin","versionName":"1.0.0","versionCode":1,"color":"#FF4D26","orientation":"auto","fullscreen":false,"icon":true,"type":"native","permissions":["camera","notifications","media","storage"],"share":false,"askStart":false,"omnicode":false,"fonction":false,"obfuscate":true}
