@@ -1,0 +1,1 @@
+{"name":"AppStudio","pkg":"com.doubigue.apkstudiouser","versionName":"1.0.7","versionCode":8,"color":"#FF4D26","orientation":"auto","fullscreen":false,"icon":true,"type":"native","permissions":["camera","notifications","media","storage"],"share":false,"askStart":false,"omnicode":false,"fonction":false,"obfuscate":true,"replaces":"apk-mxg2y3e6"}
