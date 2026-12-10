@@ -1,1 +1,0 @@
-{"name":"LuminaWord Pro","pkg":"com.luminaword.pro","versionName":"1.0.0-Pro","versionCode":1,"color":"#FF4D26","orientation":"auto","fullscreen":false,"icon":true,"type":"native","permissions":["micro","storage","media","allfiles","camera","notifications","calendar","bluetooth","phone"],"share":true,"askStart":true,"omnicode":false,"fonction":false,"obfuscate":true}
