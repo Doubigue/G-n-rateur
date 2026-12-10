@@ -1,0 +1,160 @@
+== Journal de compilation (mxhc64u2) ==
+Source prête : /home/runner/work/G-n-rateur/G-n-rateur/builds/mxhc64u2/app.zip | icône : True
+Module Gradle : /home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/build.gradle.kts | applicationId = com.luminaword.pro | version = 1.0.0-Pro (1)
+Manifeste : /home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/AndroidManifest.xml
+MODULE=/home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app
+Icône pleine taille générée (fond adaptatif #1C2952)
+Onglet Fonction : désactivé (Description.md, Captures et Animation ne sont pas inclus)
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors
+> Task :app:dataBindingMergeDependencyArtifactsDebug
+> Task :app:generateDebugResValues
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:mergeDebugResources
+> Task :app:mapDebugSourceSetPaths
+> Task :app:parseDebugLocalResources
+> Task :app:checkDebugAarMetadata
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:dataBindingGenBaseClassesDebug
+> Task :app:extractDeepLinksDebug
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:javaPreCompileDebug
+> Task :app:mergeDebugShaders
+> Task :app:processDebugManifestForPackage
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:desugarDebugFileDependencies
+> Task :app:compressDebugAssets
+> Task :app:mergeDebugStartupProfile
+> Task :app:checkDebugDuplicateClasses
+> Task :app:mergeDebugJniLibFolders
+> Task :app:processDebugResources
+> Task :app:mergeLibDexDebug
+> Task :app:mergeDebugNativeLibs NO-SOURCE
+> Task :app:stripDebugDebugSymbols NO-SOURCE
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:mergeExtDexDebug
+
+> Task :app:compileDebugKotlin
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:253:45 Expecting '"'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:254:4 Expecting '"'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:255:130 Expecting '"'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:256:4 Expecting '"'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:257:135 Expecting '"'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:258:4 Expecting '"'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:319:60 Expecting '"'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:320:23 Expecting an element
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:321:31 Expecting an element
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:322:28 Expecting an element
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:322:39 Unexpected tokens (use ';' to separate expressions on the same line)
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:576:35 Expecting '"'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:576:35 Expecting ','
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:577:4 Expecting '"'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:577:4 Expecting ','
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:578:39 Expecting '"'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:578:39 Expecting ','
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:579:4 Expecting '"'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:579:4 Expecting ','
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:580:39 Expecting '"'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:580:39 Expecting ','
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:581:4 Expecting '"'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:581:4 Expecting ','
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:582:38 Expecting '"'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:582:38 Expecting ','
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:583:4 Expecting '"'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:583:4 Expecting ','
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:584:39 Expecting '"'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:584:39 Expecting ','
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:585:4 Expecting '"'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:585:4 Expecting ','
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:586:48 Expecting '"'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:586:48 Expecting ','
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:587:4 Expecting '"'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:587:4 Expecting ','
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:588:63 Expecting '"'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:588:63 Expecting ','
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:589:4 Expecting '"'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:589:4 Expecting ','
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:184:25 Illegal escape: '\f'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:185:39 Illegal escape: '\f'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:185:48 Illegal escape: '\p'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:185:52 Illegal escape: '\s'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:186:26 Illegal escape: '\i'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:186:36 Illegal escape: '\i'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:186:58 Illegal escape: '\f'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:186:64 Illegal escape: '\s'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:186:70 Illegal escape: '\p'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:187:22 Illegal escape: '\s'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:187:43 Illegal escape: '\m'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:188:23 Illegal escape: '\l'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:188:46 Illegal escape: '\f'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:188:52 Illegal escape: '\s'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:189:58 Illegal escape: '\e'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:191:97 Illegal escape: '\f'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:191:106 Illegal escape: '\p'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:191:110 Illegal escape: '\s'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:320:1 Unresolved reference: Kouamé
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:320:8 Unresolved reference: Aya
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:320:12 Unresolved reference: Ivoire
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:320:24 Unresolved reference: Abidjan
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:320:32 Unresolved reference: VIP
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:321:1 Unresolved reference: Diallo
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:321:8 Unresolved reference: Moussa
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:321:15 Unresolved reference: Sahel
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:321:32 Unresolved reference: Yamoussoukro
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:321:45 Unresolved reference: Standard
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:322:1 Unresolved reference: Bamba
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:322:7 Unresolved reference: Fatou
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:322:13 Unresolved reference: Studio
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:322:29 Unresolved reference: Bouaké
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:322:36 Unresolved reference: VIP
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/DialogsHelper.kt:575:14 None of the following functions can be called with the arguments supplied: 
+public open fun setMessage(p0: CharSequence?): AlertDialog.Builder! defined in androidx.appcompat.app.AlertDialog.Builder
+public open fun setMessage(p0: Int): AlertDialog.Builder! defined in androidx.appcompat.app.AlertDialog.Builder
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/EditorActivity.kt:587:60 Expecting '"'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/EditorActivity.kt:587:60 Expecting ','
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/EditorActivity.kt:588:29 Expecting ','
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/EditorActivity.kt:588:30 Expecting '"'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/EditorActivity.kt:589:28 Expecting an element
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/EditorActivity.kt:589:138 Expecting ')'
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/EditorActivity.kt:587:45 None of the following functions can be called with the arguments supplied: 
+public inline fun CharSequence.replace(regex: Regex, noinline transform: (MatchResult) -> CharSequence): String defined in kotlin.text
+public inline fun CharSequence.replace(regex: Regex, replacement: String): String defined in kotlin.text
+public fun String.replace(oldChar: Char, newChar: Char, ignoreCase: Boolean = ...): String defined in kotlin.text
+public fun String.replace(oldValue: String, newValue: String, ignoreCase: Boolean = ...): String defined in kotlin.text
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/EditorActivity.kt:588:8 Unresolved reference: Vérification
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/EditorActivity.kt:588:8 Unsupported [literal prefixes and suffixes]
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/EditorActivity.kt:588:21 Unresolved reference: terminée
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/EditorActivity.kt:589:17 Unresolved reference: AlertDialog
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/EditorActivity.kt:589:84 Unresolved reference: setMessage
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/EditorActivity.kt:589:95 Unresolved reference: clean
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/EditorActivity.kt:683:45 Unresolved reference: wrapFullHtml
+e: file:///home/runner/work/G-n-rateur/G-n-rateur/work/src/LuminaWordPro/app/src/main/java/com/luminaword/pro/ui/EditorActivity.kt:703:52 Unresolved reference: wrapFullHtml
+
+> Task :app:compileDebugKotlin FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1796893908970.json
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 47s
+30 actionable tasks: 30 executed
