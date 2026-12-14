@@ -1,1 +1,0 @@
-{"name":"WinPhone OS Pro","pkg":"com.winphone.os","versionName":"2.0.0-Pro","versionCode":2,"color":"#FF4D26","orientation":"auto","fullscreen":false,"icon":false,"type":"native","permissions":["notifications","allfiles","storage"],"share":false,"askStart":false,"omnicode":false,"fonction":false,"obfuscate":true}
