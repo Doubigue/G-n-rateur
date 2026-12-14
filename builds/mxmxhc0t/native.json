@@ -1,0 +1,1 @@
+{"name":"WinDroid","pkg":"com.windroid.cpp","versionName":"1.5.0","versionCode":5,"color":"#FF4D26","orientation":"auto","fullscreen":false,"icon":false,"type":"native","permissions":["notifications","allfiles","storage"],"share":false,"askStart":false,"omnicode":false,"fonction":false,"obfuscate":true}
