@@ -1,0 +1,52 @@
+== Journal de compilation (mxz67rvu) ==
+Source prête : /home/runner/work/G-n-rateur/G-n-rateur/builds/mxz67rvu/app.zip | icône : True
+Module Gradle : /home/runner/work/G-n-rateur/G-n-rateur/work/src/EmojiBatteryStudio/app/build.gradle.kts | applicationId = com.doubigue.emojibattery | version = 1.0.0 (1)
+Manifeste : /home/runner/work/G-n-rateur/G-n-rateur/work/src/EmojiBatteryStudio/app/src/main/AndroidManifest.xml
+MODULE=/home/runner/work/G-n-rateur/G-n-rateur/work/src/EmojiBatteryStudio/app
+Icône pleine taille générée (fond adaptatif #93C6FD)
+Onglet Fonction : désactivé (Description.md, Captures et Animation ne sont pas inclus)
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors
+> Task :app:generateDebugResValues
+> Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+
+> Task :app:mergeDebugResources
+/home/runner/work/G-n-rateur/G-n-rateur/work/src/EmojiBatteryStudio/app/src/main/res/values/strings.xml:25:4: Failed to flatten XML for resource 'btn_set_wallpaper' with error: Invalid unicode escape sequence in string
+"{str}"
+/home/runner/work/G-n-rateur/G-n-rateur/work/src/EmojiBatteryStudio/app/src/main/res/values/strings.xml:25:4: string/btn_set_wallpaper does not contain a valid string resource.
+/home/runner/work/G-n-rateur/G-n-rateur/work/src/EmojiBatteryStudio/app/src/main/res/values/strings.xml:4:4: Failed to flatten XML for resource 'card_emoji_battery_desc' with error: Invalid unicode escape sequence in string
+"{str}"
+/home/runner/work/G-n-rateur/G-n-rateur/work/src/EmojiBatteryStudio/app/src/main/res/values/strings.xml:4:4: string/card_emoji_battery_desc does not contain a valid string resource.
+/home/runner/.gradle/caches/8.9/transforms/d43f65daf7e20aa9ebd67395a581b86d/transformed/material-1.12.0/res/values/values.xml:1414:4: Failed to flatten XML for resource 'overlay_title' with error: Invalid unicode escape sequence in string
+"{str}"
+/home/runner/.gradle/caches/8.9/transforms/d43f65daf7e20aa9ebd67395a581b86d/transformed/material-1.12.0/res/values/values.xml:1414:4: string/overlay_title does not contain a valid string resource.
+/home/runner/work/G-n-rateur/G-n-rateur/work/src/EmojiBatteryStudio/app/src/main/res/values/strings.xml:22:4: Failed to flatten XML for resource 'saved_message' with error: Invalid unicode escape sequence in string
+"{str}"
+/home/runner/work/G-n-rateur/G-n-rateur/work/src/EmojiBatteryStudio/app/src/main/res/values/strings.xml:22:4: string/saved_message does not contain a valid string resource.
+
+> Task :app:mergeDebugResources FAILED
+> Task :app:parseDebugLocalResources
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797972272798.json
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:mergeDebugResources'.
+> A failure occurred while executing com.android.build.gradle.internal.res.ResourceCompilerRunnable
+   > Resource compilation failed (Failed to compile values resource file /home/runner/work/G-n-rateur/G-n-rateur/work/src/EmojiBatteryStudio/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values/values.xml. Cause: java.lang.IllegalStateException: Can not extract resource from com.android.aaptcompiler.ParsedResource@290b411.,Can not extract resource from com.android.aaptcompiler.ParsedResource@7f7a8d29.,Can not extract resource from com.android.aaptcompiler.ParsedResource@42848f0b.,Can not extract resource from com.android.aaptcompiler.ParsedResource@7ac38407.). Check logs for more details.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 1m 17s
+8 actionable tasks: 8 executed
