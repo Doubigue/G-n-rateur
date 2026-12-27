@@ -1,0 +1,39 @@
+== Journal de compilation (my66fhxu) ==
+Source prête : /home/runner/work/G-n-rateur/G-n-rateur/builds/my66fhxu/app.zip | icône : True
+Module Gradle : /home/runner/work/G-n-rateur/G-n-rateur/work/src/app/build.gradle.kts | applicationId = com.doubigue.apkstudio1 | version = 1.0.12 (13)
+Manifeste : /home/runner/work/G-n-rateur/G-n-rateur/work/src/app/src/main/AndroidManifest.xml
+MODULE=/home/runner/work/G-n-rateur/G-n-rateur/work/src/app
+Icône pleine taille générée (fond adaptatif #11141D)
+Onglet Fonction : désactivé (Description.md, Captures et Animation ne sont pas inclus)
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors
+> Task :app:checkDebugAarMetadata FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1798395880049.json
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:checkDebugAarMetadata'.
+> Could not resolve all files for configuration ':app:debugRuntimeClasspath'.
+   > Could not find androidx.compose.bom:2024.06.00:.
+     Required by:
+         project :app
+   > Could not find androidx.compose.material3:material3:.
+     Required by:
+         project :app
+   > Could not find androidx.compose.material:material-icons-extended:.
+     Required by:
+         project :app
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 19s
+2 actionable tasks: 2 executed
